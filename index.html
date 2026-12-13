@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>צימרים לזוג | ג׳קוזי ובריכה עד 1,500 ₪ ללילה</title>
+<meta name="description" content="מדריך צימרים בישראל עם ג׳קוזי או בריכה: מחירים, טלפונים, אתרים וזמן נסיעה.">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --ink: #23211c;
+  --muted: #6d6a61;
+  --accent: #8a5a2b;
+  --accent-soft: #f0e4d4;
+  --line: #e5e0d6;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+.site-header {
+  background: linear-gradient(135deg, #2e3b2f, #51624a);
+  color: #f7f3ea;
+  padding: 42px 0 30px;
+}
+.site-header h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: .5px; }
+.subtitle { margin: 0; color: #d9d2c2; max-width: 640px; }
+
+.controls { padding: 22px 0 4px; }
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.search-row input {
+  padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 1rem; background: #fff; color: var(--ink);
+}
+#q { flex: 2 1 220px; }
+#origin { flex: 1 1 200px; }
+#originBtn {
+  padding: 11px 18px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--accent); color: #fff; font-size: 1rem;
+}
+#originBtn:hover { background: #74491f; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; }
+.filters select {
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; font-size: .95rem; color: var(--ink);
+}
+.count { color: var(--muted); font-size: .92rem; margin: 12px 0 0; }
+
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px; padding: 18px 0 40px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: box-shadow .15s ease;
+}
+.card:hover { box-shadow: 0 6px 22px rgba(60, 50, 30, .12); }
+.thumb {
+  height: 150px; background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-fallback { font-size: 2rem; opacity: .45; }
+.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.name { margin: 0; font-size: 1.15rem; }
+.place { margin: 0; color: var(--muted); font-size: .92rem; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: .8rem; padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: #5c4322;
+}
+.tag.heated { background: #fde8e0; color: #8a3b1e; }
+.tag.unknown { background: #eeece7; color: var(--muted); }
+.price { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.price small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; }
+.drive { margin: 0; color: #2e5138; font-size: .92rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+.links a { color: var(--accent); text-decoration: none; font-size: .9rem; }
+.links a:hover { text-decoration: underline; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 22px 0 34px; }
+.site-footer p { color: var(--muted); font-size: .88rem; max-width: 720px; }
+
+@media (max-width: 560px) {
+  .site-header { padding: 30px 0 22px; }
+  .site-header h1 { font-size: 1.5rem; }
+}
+[hidden]{display:none!important}.wrap.controls{padding-inline:18px} .notes,.checked{font-size:.85rem;margin:0;color:#534f45}.checked{color:var(--muted);font-size:.77rem} .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr))} .card{border-top:4px solid #829178}.card-body{padding:18px;gap:10px}.card .name{font-size:1.22rem}.site-header{background:radial-gradient(ellipse at 0% 110%,#54694e,transparent 62%),#23392e}.site-header h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.16}.subtitle{font-size:1.06rem} .search-row button{padding:10px 15px;background:#fff;border:1px solid var(--line);border-radius:10px;color:#332f25;font:inherit;cursor:pointer}.links a{font-weight:600;text-underline-offset:3px}:focus-visible{outline:2px solid #734815;outline-offset:2px}@media(max-width:450px){.wrap,.wrap.controls{padding-inline:14px}.cards{gap:12px}.links{gap:8px 13px}.filters select{max-width:100%}}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>צימרים לזוג</h1>
+    <p class="subtitle">צימרים וסוויטות עם ג׳קוזי או בריכה. חפשו לפי אזור, פרטיות ותקציב.</p>
+  </div>
+</header>
+
+<section class="controls wrap">
+  <div class="search-row">
+    <input type="search" id="q" placeholder="חיפוש לפי שם או יישוב…" aria-label="חיפוש">
+    <button id="reset" type="button">ניקוי סינון</button>
+  </div>
+  <div class="filters" id="filters">
+    <select id="region" aria-label="אזור">
+      <option value="">כל האזורים</option>
+    </select>
+    <select id="feature" aria-label="מתקן">
+      <option value="">ג׳קוזי או בריכה</option>
+      <option value="jacuzzi">ג׳קוזי</option>
+      <option value="pool">בריכה</option>
+      <option value="both">ג׳קוזי + בריכה</option>
+    </select>
+    <select id="heated" aria-label="חימום בריכה">
+      <option value="">חימום: הכל</option>
+      <option value="heated">מחוממת</option>
+      <option value="unheated">לא מחוממת</option>
+      <option value="unknown">לא צוין</option>
+    </select>
+    <select id="privacy" aria-label="פרטיות"><option value="">פרטיות: הכל</option><option value="jacuzzi">ג׳קוזי ביחידה</option><option value="pool">בריכה פרטית (לפי יחידה)</option></select>
+    <select id="maxPrice" aria-label="מחיר מקסימלי">
+      <option value="">כולל מחיר לא מפורסם</option>
+      <option value="1500">מחיר מפורסם עד 1,500 ₪</option>
+      <option value="1000">עד 1,000 ₪</option>
+      <option value="800">עד 800 ₪</option>
+
+    </select>
+    <select id="sort" aria-label="מיון">
+      <option value="name">מיון: שם</option>
+      <option value="priceAsc">מחיר: מהזול</option>
+      <option value="priceDesc">מחיר: מהיקר</option>
+
+    </select>
+  </div>
+  <p class="count" id="count" aria-live="polite">טוען את הקטלוג…</p>
+</section>
+
+<main class="wrap">
+  <div id="cards" class="cards"></div>
+  <p id="empty" class="empty" hidden>לא נמצאו צימרים שמתאימים לסינון.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="coverage"></p>
+    <p class="disclaimer">המידע נאסף מאתרי אירוח ואתרי הצימרים עצמם ומוצג כפי שפורסם שם, עם קישור למקור בכל רשומה. המחירים הם מחירי פתיחה שפורסמו, לא הצעת מחיר לתאריך מסוים. מחיר ההתחלה עשוי להיות ליחידה אחרת; חימום עשוי להיות עונתי, ותוספות ומסים לא תמיד מפורטים. הקישור למסלול פותח את Google Maps ללא נקודת יציאה שמורה באתר זה.</p>
+  </div>
+</footer>
+
+<template id="cardTpl">
+  <article class="card">
+    
+    <div class="card-body">
+      <h2 class="name"></h2>
+      <p class="place"><span class="settlement"></span> · <span class="region"></span></p>
+      <div class="tags"></div>
+      <p class="price"></p>
+      <p class="notes" hidden></p><p class="checked"></p>
+      <div class="links">
+        <a class="phone" href="#"></a>
+        <a class="site" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <a class="photos" href="#" target="_blank" rel="noopener noreferrer">תמונות במקור</a>
+        <a class="route" href="#" target="_blank" rel="noopener noreferrer">זמן נסיעה במפות</a>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script type="application/json" id="catalog-data">{"coverage_note":"מהדורה ראשונה · מקורות: Weekend ו־RRR · נבדק ב־13.12.2026. זהו קטלוג חלקי, לא כלל הצימרים בישראל.","listings":[{"id":"lilac-suite","name":"סוויטת הלילך","settlement":"ירושלים","region":"ירושלים והסביבה","jacuzzi":"private","pool":"mixed","pool_heated":"heated","weekday":1300,"weekend":2000,"price_from":1300,"phone":"053-6829501","source_url":"https://www.weekend.co.il/zimmers/lilac-suite","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/lilac-suite","verified_at":"2026-12-13","notes":"בריכה פרטית מצוינת במיקונוס. במחירון סופ״ש מופיע 2,000 ₪; בכותרת מופיע מחיר התחלתי אחר, שגם הוא מעל התקציב."},{"id":"avir-harim","name":"אוויר הרים","settlement":"תעוז","region":"ירושלים והסביבה","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":700,"weekend":800,"price_from":700,"phone":"055-4318635","source_url":"https://www.weekend.co.il/zimmers/avir-harim","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/avir-harim","verified_at":"2026-12-13","notes":"ג׳קוזי בחדר הרחצה וכן ג׳קוזי ספא במתחם. הבריכה מקורה. המחיר ללילה בודד גבוה ממחיר הכותרת."},{"id":"eynot-sapir","name":"עיינות ספיר","settlement":"אבן ספיר","region":"ירושלים והסביבה","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":1100,"weekend":1400,"price_from":1100,"phone":"053-9426529","source_url":"https://www.weekend.co.il/zimmers/eynot-sapir","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/eynot-sapir","verified_at":"2026-12-13","notes":"ג׳קוזי בכל סוויטה; הבריכה במתחם."},{"id":"mamilla-view-suites","name":"סוויטת ממילא וויו - Mamila View Suites","settlement":"ירושלים","region":"ירושלים והסביבה","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":null,"weekend":null,"price_from":null,"phone":"053-4905113","source_url":"https://www.weekend.co.il/zimmers/mamilla-view-suites","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/mamilla-view-suites","verified_at":"2026-12-13","notes":"יש לבחור את הסוויטה עם הג׳קוזי; מחיר קבוע לא הופיע ברשומה."},{"id":"nofeshh-bakfar","name":"נופש חלומי בכפר לזוגות בלבד","settlement":"כפר אדומים","region":"ירושלים והסביבה","jacuzzi":"private","pool":"private","pool_heated":"heated","weekday":1200,"weekend":1400,"price_from":1200,"phone":"055-4335277","source_url":"https://www.weekend.co.il/zimmers/nofeshh-bakfar","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/nofeshh-bakfar","verified_at":"2026-12-13","notes":"בחלק מהסוויטות בריכה פרטית מחוממת עם ג׳קוזי מובנה. הבריכה החיצונית נפרדת ואינה כלולה בלינה."},{"id":"malkata","name":"מלכתא","settlement":"נס הרים","region":"ירושלים והסביבה","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":1200,"weekend":1400,"price_from":1200,"phone":"053-4477426","source_url":"https://www.weekend.co.il/zimmers/malkata","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/malkata","verified_at":"2026-12-13","notes":"ג׳קוזי פרטי בסוויטת הלל. הבריכה משותפת לסוויטות הוד והדר; המקור מציין חימום וקירוי בחורף."},{"id":"zimmer-nahat","name":"צימרים בנחת","settlement":"נחם","region":"ירושלים והסביבה","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":null,"weekend":null,"price_from":null,"phone":"053-9417084","source_url":"https://www.weekend.co.il/zimmers/zimmer-nahat","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/zimmer-nahat","verified_at":"2026-12-13","notes":"ג׳קוזי ביחידות. בריכת המתחם מחוממת ומקורה בחורף."},{"id":"ben-harim","name":"בקתות בין הרים","settlement":"מחסיה","region":"ירושלים והסביבה","jacuzzi":"private","pool":"mixed","pool_heated":"heated","weekday":650,"weekend":800,"price_from":650,"phone":"053-9414611","source_url":"https://www.weekend.co.il/zimmers/ben-harim","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/ben-harim","verified_at":"2026-12-13","notes":"שתי בריכות במתחם; בריכה פרטית מחוממת בסוויטה הרומנטית בתוספת תשלום. המחיר המוצג לא כולל את התוספת."},{"id":"kesslya","name":"קסליה","settlement":"שואבה","region":"ירושלים והסביבה","jacuzzi":"private","pool":"reservable","pool_heated":"heated","weekday":780,"weekend":880,"price_from":780,"phone":"053-6615176","source_url":"https://www.weekend.co.il/zimmers/kesslya","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/kesslya","verified_at":"2026-12-13","notes":"ג׳קוזי בסוויטה המלכותית. המחיר הנמוך ביותר אינו בהכרח לסוויטה זו. הבריכה המקורה המחוממת בפרטיות בתשלום ובתיאום."},{"id":"zimmer-shaktay","name":"שקותאי בערבה","settlement":"צופר","region":"ערבה","jacuzzi":null,"pool":"private","pool_heated":"heated","weekday":750,"weekend":950,"price_from":750,"phone":"053-9426317","source_url":"https://www.weekend.co.il/zimmers/zimmer-shaktay","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/zimmer-shaktay","verified_at":"2026-12-13","notes":"בריכת טבילה פרטית, בחלק מהיחידות מחוממת ומקורה בחורף. בדקו את היחידה המדויקת."},{"id":"heaven-in-the-desert","name":"גן עדן במדבר","settlement":"מצפה רמון","region":"נגב","jacuzzi":"private","pool":"shared","pool_heated":"unknown","weekday":500,"weekend":600,"price_from":500,"phone":"053-4442272","source_url":"https://www.weekend.co.il/zimmers/heaven-in-the-desert","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/heaven-in-the-desert","verified_at":"2026-12-13","notes":"הג׳קוזי מצוין בוונוס בלבד. מחיר המתחם הנמוך ביותר אינו בהכרח לוונוס."},{"id":"even-al-hanachal","name":"אבן על הנחל","settlement":"מרחב עם","region":"נגב","jacuzzi":"private","pool":"private","pool_heated":"unknown","weekday":650,"weekend":750,"price_from":650,"phone":"053-7101988","source_url":"https://www.weekend.co.il/zimmers/even-al-hanachal","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/even-al-hanachal","verified_at":"2026-12-13","notes":"ג׳קוזי ובריכת שכשוך לפי יחידה; המחיר לפי סוג היחידה."},{"id":"kelem-cabins","name":"הבקתות של קלם","settlement":"פארן","region":"ערבה","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":650,"weekend":950,"price_from":650,"phone":"053-9348688","source_url":"https://www.weekend.co.il/zimmers/kelem-cabins","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/kelem-cabins","verified_at":"2026-12-13","notes":"בריכת היישוב אינה במתחם ולא נספרת כאן כבריכת הצימר."},{"id":"calm-in-the-desert","name":"רוגע במדבר","settlement":"מרחב עם","region":"נגב","jacuzzi":"unknown","pool":null,"pool_heated":null,"weekday":730,"weekend":780,"price_from":730,"phone":"055-4319374","source_url":"https://www.weekend.co.il/zimmers/calm-in-the-desert","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/calm-in-the-desert","verified_at":"2026-12-13","notes":""},{"id":"habsor-nature","name":"טבע הבשור-אירוח אורגני","settlement":"עין הבשור","region":"נגב","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":550,"weekend":850,"price_from":550,"phone":"053-9369685","source_url":"https://www.weekend.co.il/zimmers/habsor-nature","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/habsor-nature","verified_at":"2026-12-13","notes":"בריכת היישוב אינה במתחם ולא נספרת כאן כבריכת הצימר."},{"id":"village-complex","name":"ויליג' קומפלקס","settlement":"ניר בנים","region":"נגב","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":600,"weekend":1000,"price_from":600,"phone":"053-9426508","source_url":"https://www.weekend.co.il/zimmers/village-complex","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/village-complex","verified_at":"2026-12-13","notes":"ג׳קוזי פרטי ביחידה המתאימה; בריכת המתחם מחוממת בחורף לפי מפרט האירוח."},{"id":"tikva","name":"רגע ערבה","settlement":"עין יהב","region":"ערבה","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":650,"weekend":750,"price_from":650,"phone":"053-8097089","source_url":"https://www.weekend.co.il/zimmers/tikva","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/tikva","verified_at":"2026-12-13","notes":"ג׳קוזי בחלק מהיחידות. בריכת היישוב אינה במתחם."},{"id":"matmon-barava","name":"מטמון בערבה","settlement":"עין יהב","region":"ערבה","jacuzzi":"unknown","pool":"shared","pool_heated":"heated","weekday":700,"weekend":900,"price_from":700,"phone":"052-8666246","source_url":"https://www.weekend.co.il/zimmers/matmon-barava","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/matmon-barava","verified_at":"2026-12-13","notes":"חימום בריכה מופיע במפרט המתחם לחורף. בדקו אילו מתקנים כלולים בבקתה."},{"id":"belev-hasadot","name":"צימרים בלב השדות","settlement":"שדה צבי","region":"נגב","jacuzzi":"private","pool":"mixed","pool_heated":"heated","weekday":500,"weekend":800,"price_from":500,"phone":"053-9426096","source_url":"https://www.weekend.co.il/zimmers/belev-hasadot","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/belev-hasadot","verified_at":"2026-12-13","notes":"בריכה מחוממת בחורף במתחם; בחלק מהיחידות גם בריכה פרטית. יש לוודא את החימום בבריכה הספציפית."},{"id":"desert-bar-hazba","name":"בר במדבר - מושב חצבה","settlement":"חצבה","region":"ערבה","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":750,"weekend":850,"price_from":750,"phone":"053-9369478","source_url":"https://www.weekend.co.il/zimmers/desert-bar-hazba","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/desert-bar-hazba","verified_at":"2026-12-13","notes":"בחלק מהיחידות ג׳קוזי. בריכת היישוב אינה במתחם."},{"id":"love","name":"אהבתיה","settlement":"חד נס","region":"רמת הגולן","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":900,"weekend":1200,"price_from":900,"phone":"053-9426500","source_url":"https://www.weekend.co.il/zimmers/love","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/love","verified_at":"2026-12-13","notes":"שתי בריכות המתחם מחוממות ומקורות בעונת החורף."},{"id":"marom-family","name":"נופש מרום","settlement":"מעלה גמלא","region":"רמת הגולן","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":850,"weekend":950,"price_from":850,"phone":"053-9418898","source_url":"https://www.weekend.co.il/zimmers/marom-family","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/marom-family","verified_at":"2026-12-13","notes":"בריכת המתחם מקורה ומחוממת בעונה."},{"id":"renee-cabins","name":"בקתות רנה - Renee","settlement":"חד נס","region":"רמת הגולן","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":850,"weekend":1000,"price_from":850,"phone":"053-9377915","source_url":"https://www.weekend.co.il/zimmers/renee-cabins","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/renee-cabins","verified_at":"2026-12-13","notes":"ג׳קוזי בכל בקתה. הבריכה במתחם; המבצע לפרטיות ותנאיו אינם המחיר הרגיל המוצג כאן."},{"id":"hey-sham","name":"אי שם","settlement":"צופר","region":"ערבה","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":750,"weekend":900,"price_from":750,"phone":"053-9349069","source_url":"https://www.weekend.co.il/zimmers/hey-sham","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/hey-sham","verified_at":"2026-12-13","notes":"ג׳קוזי בבקתות ובריכה משותפת במתחם, מחוממת בחורף."},{"id":"seagall","name":"Seaגל בקתות עץ ובריכה מחוממת","settlement":"כפר יחזקאל","region":"כנרת וגליל תחתון","jacuzzi":null,"pool":"shared","pool_heated":"heated","weekday":750,"weekend":950,"price_from":750,"phone":"053-9374475","source_url":"https://www.weekend.co.il/zimmers/seagall","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/seagall","verified_at":"2026-12-13","notes":"בריכת המתחם פעילה כל השנה. החימום מצוין לחורף."},{"id":"atsulat-aven-chen","name":"אחוזה מעבר לפינה","settlement":"ראש פינה","region":"גליל עליון","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":450,"weekend":800,"price_from":450,"phone":"053-6130701","source_url":"https://www.weekend.co.il/zimmers/atsulat-aven-chen","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/atsulat-aven-chen","verified_at":"2026-12-13","notes":"ג׳קוזי פרטי ביחידות המתאימות. הבריכה במתחם, מחוממת ומקורה בחורף."},{"id":"kesembagolan","name":"קסם בגולן","settlement":"חד נס","region":"רמת הגולן","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":900,"weekend":1200,"price_from":900,"phone":"055-4367763","source_url":"https://www.weekend.co.il/zimmers/kesembagolan","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/kesembagolan","verified_at":"2026-12-13","notes":"בריכת המתחם מקורה ומחוממת בחורף. בדקו באיזו יחידה ג׳קוזי."},{"id":"noga-center","name":"נגה אירוח כפרי","settlement":"מעלה גמלא","region":"רמת הגולן","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":750,"weekend":1000,"price_from":750,"phone":"053-8097068","source_url":"https://www.weekend.co.il/zimmers/noga-center","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/noga-center","verified_at":"2026-12-13","notes":"ג׳קוזי בבקתות מסוימות; בריכת הספא של המתחם מתוארת כמחוממת כל השנה."},{"id":"a-dream-in-the-galilee","name":"חלום בגליל","settlement":"גורן","region":"גליל מערבי","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":650,"weekend":900,"price_from":650,"phone":"053-9425820","source_url":"https://www.weekend.co.il/zimmers/a-dream-in-the-galilee","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/a-dream-in-the-galilee","verified_at":"2026-12-13","notes":"בריכת המתחם מקורה; ג׳קוזי ביחידות המתאימות."},{"id":"halevi-sarah","name":"נופש בהרים","settlement":"רמות נפתלי","region":"גליל עליון","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":null,"weekend":null,"price_from":null,"phone":"053-9416215","source_url":"https://www.weekend.co.il/zimmers/halevi-sarah","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/halevi-sarah","verified_at":"2026-12-13","notes":"בריכה מחוממת במתחם, פעילה מפסח עד אחרי החגים לפי המקור."},{"id":"azulat-agalil","name":"אצולת הגליל","settlement":"כלנית","region":"כנרת וגליל תחתון","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":550,"weekend":900,"price_from":550,"phone":"053-7627773","source_url":"https://www.weekend.co.il/zimmers/azulat-agalil","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/azulat-agalil","verified_at":"2026-12-13","notes":"בריכת המתחם מחוממת בחודשי החורף."},{"id":"lev-hakfar","name":"לב הכפר","settlement":"תלמי ביל''ו","region":"נגב","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":600,"weekend":750,"price_from":600,"phone":"053-9418876","source_url":"https://www.weekend.co.il/zimmers/lev-hakfar","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/lev-hakfar","verified_at":"2026-12-13","notes":"סוויטות לזוגות בלבד עם ג׳קוזי ביחידות."},{"id":"ram-cabins","name":"בקתות רם","settlement":"שדי תרומות","region":"כנרת וגליל תחתון","jacuzzi":"private","pool":"mixed","pool_heated":"unknown","weekday":850,"weekend":950,"price_from":850,"phone":"053-4251000","source_url":"https://www.weekend.co.il/zimmers/ram-cabins","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/ram-cabins","verified_at":"2026-12-13","notes":"בריכה אחת משותפת; בריכה פרטית לסוויטת הראל. יש לוודא את חימום הבריכה הרלוונטית."},{"id":"gav-hahe-cabin","name":"בקתות גב ההר","settlement":"עין יעקב","region":"גליל מערבי","jacuzzi":"shared","pool":"shared","pool_heated":"heated","weekday":800,"weekend":950,"price_from":800,"phone":"053-7933405","source_url":"https://www.weekend.co.il/zimmers/gav-hahe-cabin","source_name":"Weekend","photos_url":"https://www.weekend.co.il/zimmers/gav-hahe-cabin","verified_at":"2026-12-13","notes":"בריכה וג׳קוזי באזור הספא של המתחם; בריכה מחוממת ומקורה בחורף."},{"id":"rrr-45","name":"צימר יפה בירושלים עם גקוזי","settlement":"ירושלים","region":"ירושלים והסביבה","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":700,"weekend":700,"price_from":700,"phone":"055-4542378","source_url":"https://www.rrr.co.il/showCabin.asp?site=4162","source_name":"RRR","photos_url":"https://www.rrr.co.il/showCabin.asp?site=4162","verified_at":"2026-12-13","notes":"מחירון RRR לא מציין שהמחיר כולל תוספות."},{"id":"rrr-46","name":"מלכת המדבר","settlement":"ורד יריחו","region":"מדבר יהודה","jacuzzi":"private","pool":"shared","pool_heated":"heated","weekday":700,"weekend":750,"price_from":700,"phone":"055-4542105","source_url":"https://www.rrr.co.il/showCabin.asp?site=3672","source_name":"RRR","photos_url":"https://www.rrr.co.il/showCabin.asp?site=3672","verified_at":"2026-12-13","notes":"ג׳קוזי ספא פרטי ביחידה. בריכת המתחם מחוממת ומקורה."},{"id":"rrr-47","name":"הסוויטה על השוק","settlement":"ירושלים","region":"ירושלים והסביבה","jacuzzi":"private","pool":null,"pool_heated":null,"weekday":600,"weekend":800,"price_from":600,"phone":"055-4542376","source_url":"https://www.rrr.co.il/showCabin.asp?site=3656","source_name":"RRR","photos_url":"https://www.rrr.co.il/showCabin.asp?site=3656","verified_at":"2026-12-13","notes":"ג׳קוזי פינתי בסוויטה."},{"id":"rrr-48","name":"פנטזי ירושלים","settlement":"ירושלים","region":"ירושלים והסביבה","jacuzzi":"private","pool":"unknown","pool_heated":"heated","weekday":1000,"weekend":1500,"price_from":1000,"phone":"055-4541281","source_url":"https://www.rrr.co.il/showCabin.asp?site=3189","source_name":"RRR","photos_url":"https://www.rrr.co.il/showCabin.asp?site=3189","verified_at":"2026-12-13","notes":"בטופיה ג׳קוזי פרטי; המחיר בסופ״ש תלוי יחידה. אשרו למי יש גישה לבריכה."}]}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const filters = ['q','region','feature','heated','privacy','maxPrice','sort'];
+const privacy = {private:'פרטי / ביחידה',shared:'משותף במתחם',mixed:'פרטי בחלק מהיחידות',reservable:'פרטיות בתיאום',unknown:'פרטיות לא צוינה'};
+const heat = {heated:'מחוממת לפי המקור',unheated:'לא מחוממת',unknown:'חימום לא צוין',mixed:'בריכות מחוממת ולא מחוממת'};
+let rows = [];
+const money = n => n == null ? 'אין' : `${new Intl.NumberFormat('he-IL').format(n)} ₪`;
+const normalized = s => s.normalize('NFKC').replace(/[׳'״”"`]/g,'').toLowerCase().trim();
+function link(el,url,label){
+  if(label) el.textContent = label;
+  try { const u = new URL(url); if(u.protocol === 'https:'){ el.href=u.href; return; } } catch (_) {}
+  el.hidden=true;el.removeAttribute('href');
+}
+function render(){
+  const q=normalized($('q').value), r=$('region').value, f=$('feature').value, h=$('heated').value, p=$('privacy').value, max=+$('maxPrice').value;
+  const visible=rows.filter(o => (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? o.jacuzzi&&o.pool : o[f])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
+  visible.sort((a,b)=>{
+    const s=$('sort').value;
+    if(s==='priceAsc'||s==='priceDesc'){
+      if(a.price_from===null) return b.price_from===null?0:1;
+      if(b.price_from===null) return -1;
+      return (a.price_from-b.price_from)*(s==='priceAsc'?1:-1);
+    }
+    return a.name.localeCompare(b.name,'he');
+  });
+  $('count').textContent=`${visible.length} מתוך ${rows.length} מקומות`;
+  $('empty').hidden=visible.length>0;
+  const fragment=document.createDocumentFragment();
+  for(const o of visible){
+    const node=$('cardTpl').content.cloneNode(true), get=s=>node.querySelector(s);
+    get('.name').textContent=o.name;
+    get('.settlement').textContent=o.settlement;
+    get('.region').textContent=o.region;
+    function tag(t,cls=''){
+      const s=document.createElement('span');s.className='tag '+cls; s.textContent=t;get('.tags').appendChild(s);
+    }
+    if(o.jacuzzi) tag(`ג׳קוזי: ${privacy[o.jacuzzi]}`);
+    if(o.pool){tag(`בריכה: ${privacy[o.pool]}`);tag(heat[o.pool_heated],o.pool_heated==='unknown'?'unknown':'heated');}
+    get('.price').textContent=o.price_from===null?'מחיר: אין':`החל מ־${money(o.price_from)} ללילה`;
+    const small=document.createElement('small');
+    small.textContent=o.price_from===null?'לא נמצא מחיר לילה מפורסם במקור':`אמצע שבוע: ${money(o.weekday)} · סוף שבוע: ${money(o.weekend)}${o.weekend>1500?' (מעל התקציב)':''}`;
+    get('.price').appendChild(small);
+    if(o.notes){get('.notes').hidden=false;get('.notes').textContent=o.notes;}
+    const ph=get('.phone');
+    if(o.phone&&/^05\d-\d{7}$/.test(o.phone)){ph.textContent=o.phone;ph.dir='ltr';ph.href='tel:'+o.phone.replace('-','');}
+    else {ph.textContent='טלפון: אין';ph.removeAttribute('href');}
+    link(get('.site'),o.website||o.source_url,o.website?'אתר הצימר':`עמוד אירוח ב־${o.source_name}`);
+    link(get('.photos'),o.photos_url);
+    link(get('.route'),'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(`${o.name}, ${o.settlement}`));
+    get('.checked').textContent='נבדק: '+o.verified_at.split('-').reverse().join('.');
+    fragment.appendChild(node);
+  }
+  $('cards').replaceChildren(fragment);
+}
+async function load(){
+  const data=JSON.parse($('catalog-data').textContent); rows=data.listings;
+  $('coverage').textContent=data.coverage_note;
+  for(const r of [...new Set(rows.map(o=>o.region))].sort((a,b)=>a.localeCompare(b,'he'))) $('region').add(new Option(r,r));
+  for(const id of filters) $(id).addEventListener('input',render);
+  $('reset').addEventListener('click',()=>{for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}render();});
+  render();
+}
+load().catch(()=>{$('count').textContent='הקטלוג לא נטען. נסו לרענן את הדף.';});
+
+</script>
+</body>
+</html>
