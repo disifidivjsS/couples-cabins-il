@@ -103,6 +103,7 @@ body {
 .method{margin-top:10px;font-size:.86rem;color:#485044}.method summary,.insight summary{cursor:pointer;font-weight:650;color:#38573e}.hidden-toggle{font-size:.87rem;display:block;margin-top:8px}.hidden-toggle input{accent-color:#527658}.insight p{font-size:.87rem;margin:4px 0;color:#485044}.hide-card{align-self:start;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 8px;color:#514432}.concealed{border-color:#afa592}.tag.fit-strong{background:#e4efde;color:#214029;font-weight:bold}.tag.fit-lead,.tag.fit-unknown{background:#eeece7;color:#494641}.tag.fit-check,.tag.fit-partial{background:#f1ebdc;color:#584027}
 
 .compound{font-size:.89rem;background:#edf0e8;border-inline-start:3px solid #829178;border-radius:7px;padding:7px 9px;margin:0;color:#273527;overflow-wrap:anywhere}.compound a{color:inherit;text-decoration:underline;font-size:.82rem}.compound small{display:block;color:#4a5448;font-size:.82rem}.card-actions{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.save-card{font:inherit;font-size:.88rem;line-height:1.3;padding:7px 10px;border:1px solid #827056;border-radius:7px;background:#fff;color:#362b1d;cursor:pointer}.save-card[aria-pressed="true"]{background:#f0e4d4;border-color:#8a5a2b}.favorite-tools{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin:12px 0 0}.favorite-tools label{font-weight:600}.favorite-tools small{color:#5c564c}.favorite-notice:empty{display:none}.favorite-notice{margin:4px 0;font-size:.85rem;color:#5c564c}
+.compound-matches{font-size:.86rem;color:#4a5448;margin:7px 0 0}
 .area-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .area-nav strong{font-size:.9rem;color:#38573e;margin-inline-end:3px}
 .area-nav button{font:inherit;font-size:.94rem;font-weight:600;line-height:1.1;min-height:44px;min-width:62px;padding:8px 15px;color:#344739;background:#fff;border:1px solid #c8d1c2;border-radius:10px;cursor:pointer}
@@ -112,7 +113,7 @@ body {
 .area-heading{display:flex;align-items:baseline;gap:10px;font-size:1.4rem;color:#293e30;margin:14px 0 0}
 .area-heading span{font-size:.86rem;color:#4c5a4f;font-weight:400}
 @media(max-width:450px){.area-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.area-nav strong{grid-column:1/-1}.area-nav button{min-width:0;padding:8px 4px}}
-@media(max-width:450px){.filters #compound{grid-column:1/-1}}
+@media(max-width:450px){.filters #compound{grid-column:1/-1}.compound-matches{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@ body {
       <option value="unknown">לא צוין</option>
     </select>
     <select id="privacy" aria-label="פרטיות"><option value="">פרטיות: הכל</option><option value="jacuzzi">ג׳קוזי ביחידה</option><option value="pool">בריכה פרטית (לפי יחידה)</option></select>
-    <select id="compound" aria-label="סידור המתחם"><option value="">סידור המתחם: הכל</option><option value="exclusive">המתחם כולו לרשותכם</option><option value="exclusiveOrUnknown">פרטי לגמרי או לא אומת</option><option value="multi">יחידות נוספות במתחם</option><option value="shared">שטחים או מתקנים משותפים</option><option value="unknown">סידור המתחם לא אומת</option></select>
+    <select id="compound" aria-label="סידור המתחם" aria-describedby="compound-help"><option value="">סידור המתחם: הכל</option><option value="exclusive">המתחם כולו לרשותכם</option><option value="exclusiveOrUnknown">פרטיות / 2 יחידות / לא אומת</option><option value="multi">יחידות נוספות במתחם</option><option value="shared">שטחים או מתקנים משותפים</option><option value="unknown">סידור המתחם לא אומת</option></select>
     <select id="maxPrice" aria-label="מחיר מקסימלי">
       <option value="">תקציב: כל המחירים</option>
       <option value="1500">מחיר מפורסם עד 1,500 ₪</option>
@@ -173,6 +174,7 @@ body {
 
     </select>
   </div>
+  <p id="compound-help" class="compound-matches" hidden>כולל מתחם פרטי לגמרי, אפשרות לפרטיות בתיאום, מתחם עם שתי יחידות בדיוק או סידור שלא אומת. שתי יחידות אינן ערובה לפרטיות.</p>
   <details class="method"><summary>איך נקבעת רמת ההתאמה?</summary><p>התאמה גבוהה: באתר המקור מופיעים ג׳קוזי פרטי, בריכה פרטית מחוממת ומחיר פתיחה עד 1,500 ₪ ללילה, בלי מגבלה מהותית ברורה. מתאים לבדיקה: יש מתקן פרטי, אבל עשויה להיות תלות ביחידה, בעונה או בתוספת. התאמה חלקית: לפחות מתקן אחד קיים, אך שימוש פרטי לא אומת. מחיר לא ידוע: אין מחיר מפורסם. ב״לא אומת״ מוצגות מודעות עם אזכור של מתקן שלא ניתן לאמת. אלה לא דירוגי איכות או בדיקת זמינות.</p></details>
   <label class="hidden-toggle"><input type="checkbox" id="reveal"> הציגו גם צימרים שהוסתרו בדפדפן הזה (לא באתר עצמו)</label>
   <div class="favorite-tools"><label><input type="checkbox" id="favorites-only"> רק מועדפים <span id="favorites-count">(0)</span></label><small>המועדפים נשמרים רק בדפדפן הזה.</small></div>
@@ -262,14 +264,25 @@ function link(el,url,label){
   try { const u = new URL(url); if(u.protocol === 'https:'){ el.href=u.href; return; } } catch (_) {}
   el.hidden=true;el.removeAttribute('href');
 }
+const privacyOffers=new Map([
+  ['kesslya','אפשר להזמין את כל המתחם מראש; לבריכה ולסאונה יש גם אפשרות לתיאום פרטיות בתשלום.'],
+  ['renee-cabins','אפשר להזמין את כל המתחם בתיאום מראש.'],
+  ['rom-hatayelet','אפשר לתאם שימוש פרטי בחדר הג׳קוזי המשותף בשעות נפרדות.'],
+  ['overnight-3','אפשר להזמין את כל המתחם; תנאי ההשכרה תלויים במועד.'],
+  ['overnight-8','שימוש פרטי בבריכה בשעות 09:00–16:00 לפי המקור.'],
+  ['overnight-39','אפשר להזמין את כל המתחם. בנפרד, פרטיות בבריכה בתיאום שעות, לא בשבת.'],
+  ['overnight-40','אפשר לשכור בריכה פרטית בתשלום נוסף לפי המודעה.'],
+  ['gap-sky-aniam','לפי המקור ניתן לשכור את כל 12 הבקתות לקבוצות; זה אינו כלול בהזמנת יחידה אחת.']
+]);
 function compoundMatches(o,filter){
   const status=Object.hasOwn(compoundLabels,o.compound_status)?o.compound_status:'unknown';
-  return !filter||(filter==='exclusiveOrUnknown'?status==='exclusive'||status==='unknown':filter===status);
+  return !filter||(filter==='exclusiveOrUnknown'?status==='exclusive'||status==='unknown'||o.compound_units===2||privacyOffers.has(o.id):filter===status);
 }
 function render(){
   const q=normalized($('q').value), r=$('region').value, f=$('feature').value, h=$('heated').value, p=$('privacy').value, max=+$('maxPrice').value;
   const fl=$('fit').value, cf=fl==='lead'?'lead':$('confidence').value, show=$('reveal').checked;
   const compoundFilter=$('compound').value, favoritesOnly=$('favorites-only').checked;
+  $('compound-help').hidden=compoundFilter!=='exclusiveOrUnknown';
   $('favorites-count').textContent=`(${rows.filter(x=>favorites.has(x.id)).length})`;
   const visible=rows.filter(o => (!activeArea||areaFor(o)===activeArea) && (!favoritesOnly||favorites.has(o.id)) && compoundMatches(o,compoundFilter) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
   const s=$('sort').value;
@@ -332,6 +345,12 @@ function render(){
     cl.textContent=(compoundLabels[o.compound_status]||compoundLabels.unknown)+(o.compound_units?' · '+o.compound_units+' '+(o.compound_units===1?'יחידת אירוח':'יחידות אירוח'):'');
     if(o.compound_note){cn.textContent=o.compound_note;cn.hidden=false;}
     if(o.compound_source_url){cs.hidden=false;link(cs,o.compound_source_url);}
+    if(privacyOffers.has(o.id)){
+      const offer=document.createElement('small'), proof=document.createElement('a');
+      offer.className='privacy-offer'; offer.textContent='אפשרות לפרטיות: '+privacyOffers.get(o.id);
+      proof.target='_blank';proof.rel='noopener noreferrer';link(proof,o.source_url,'מקור לאפשרות הפרטיות');
+      get('.compound').append(offer,proof);
+    }
     const save=get('.save-card');
     function showSaved(){const saved=favorites.has(o.id);save.textContent=saved?'★ במועדפים':'☆ שמירה למועדפים';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',(saved?'הסרה מהמועדפים: ':'שמירה למועדפים: ')+o.name);}
     showSaved();
