@@ -112,6 +112,7 @@ body {
 .area-heading{display:flex;align-items:baseline;gap:10px;font-size:1.4rem;color:#293e30;margin:14px 0 0}
 .area-heading span{font-size:.86rem;color:#4c5a4f;font-weight:400}
 @media(max-width:450px){.area-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.area-nav strong{grid-column:1/-1}.area-nav button{min-width:0;padding:8px 4px}}
+@media(max-width:450px){.filters #compound{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -153,7 +154,7 @@ body {
       <option value="unknown">לא צוין</option>
     </select>
     <select id="privacy" aria-label="פרטיות"><option value="">פרטיות: הכל</option><option value="jacuzzi">ג׳קוזי ביחידה</option><option value="pool">בריכה פרטית (לפי יחידה)</option></select>
-    <select id="compound" aria-label="סידור המתחם"><option value="">סידור המתחם: הכל</option><option value="exclusive">המתחם כולו לרשותכם</option><option value="multi">יחידות נוספות במתחם</option><option value="shared">שטחים או מתקנים משותפים</option><option value="unknown">סידור המתחם לא אומת</option></select>
+    <select id="compound" aria-label="סידור המתחם"><option value="">סידור המתחם: הכל</option><option value="exclusive">המתחם כולו לרשותכם</option><option value="exclusiveOrUnknown">פרטי לגמרי או לא אומת</option><option value="multi">יחידות נוספות במתחם</option><option value="shared">שטחים או מתקנים משותפים</option><option value="unknown">סידור המתחם לא אומת</option></select>
     <select id="maxPrice" aria-label="מחיר מקסימלי">
       <option value="">תקציב: כל המחירים</option>
       <option value="1500">מחיר מפורסם עד 1,500 ₪</option>
@@ -261,12 +262,16 @@ function link(el,url,label){
   try { const u = new URL(url); if(u.protocol === 'https:'){ el.href=u.href; return; } } catch (_) {}
   el.hidden=true;el.removeAttribute('href');
 }
+function compoundMatches(o,filter){
+  const status=Object.hasOwn(compoundLabels,o.compound_status)?o.compound_status:'unknown';
+  return !filter||(filter==='exclusiveOrUnknown'?status==='exclusive'||status==='unknown':filter===status);
+}
 function render(){
   const q=normalized($('q').value), r=$('region').value, f=$('feature').value, h=$('heated').value, p=$('privacy').value, max=+$('maxPrice').value;
   const fl=$('fit').value, cf=fl==='lead'?'lead':$('confidence').value, show=$('reveal').checked;
   const compoundFilter=$('compound').value, favoritesOnly=$('favorites-only').checked;
   $('favorites-count').textContent=`(${rows.filter(x=>favorites.has(x.id)).length})`;
-  const visible=rows.filter(o => (!activeArea||areaFor(o)===activeArea) && (!favoritesOnly||favorites.has(o.id)) && (!compoundFilter||compoundFilter===o.compound_status) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
+  const visible=rows.filter(o => (!activeArea||areaFor(o)===activeArea) && (!favoritesOnly||favorites.has(o.id)) && compoundMatches(o,compoundFilter) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
   const s=$('sort').value;
   visible.sort((a,b)=>{
     if(s==='drive') return (timeFor(a)??Infinity)-(timeFor(b)??Infinity) || a.name.localeCompare(b.name,'he');
