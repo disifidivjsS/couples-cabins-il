@@ -117,6 +117,18 @@ body {
 .transit{border-top:1px solid var(--line);padding-top:8px;margin:1px 0 3px;color:#344739;font-size:.87rem}
 .transit summary{cursor:pointer;font-weight:650;overflow-wrap:anywhere}.transit p{margin:5px 0}.transit a,.transit-meta a{color:#38573e;text-decoration:underline;text-underline-offset:3px}
 .transit .example{color:#4d5850}.transit .example bdi{white-space:nowrap}.transit-meta{color:#4a5448;font-size:.86rem;margin:5px 0 10px}
+.catalog-tabs{display:flex;gap:8px;padding-block:14px 0;border-bottom:1px solid #d5dcd1}
+.catalog-tabs button{font:inherit;font-weight:650;color:#38573e;background:#fff;border:1px solid #c8d1c2;border-radius:10px 10px 0 0;min-height:46px;padding:9px 15px;cursor:pointer;text-align:center}
+.catalog-tabs button:hover{background:#edf0e9}.catalog-tabs button[aria-selected="true"]{color:white;background:#38573e;border-color:#38573e}
+.catalog-tabs button:focus-visible,#tfusa-panel :focus-visible{outline:3px solid #775330;outline-offset:3px}
+.tfusa-intro{padding:20px 21px;margin:18px 0 15px;background:#edf0e9;border:1px solid #d5dcd1;border-radius:14px}
+.tfusa-intro h2{font-size:1.55rem;color:#293e30;margin:0 0 6px;line-height:1.22}.tfusa-intro p{margin:5px 0;color:#344739}.tfusa-intro a{color:#38573e;text-underline-offset:3px}.tfusa-intro .tfusa-disclaimer{font-size:.9rem}
+.tfusa-controls{display:flex;gap:8px;flex-wrap:wrap}.tfusa-controls input,.tfusa-controls select{font:inherit;background:white;color:var(--ink);border:1px solid #c8d1c2;min-height:44px;border-radius:9px;padding:7px 11px;max-width:100%}.tfusa-controls input{flex:1 1 220px;min-width:0}.tfusa-controls select{flex:0 1 auto}.tfusa-count{margin:9px 0 0}
+.tfusa-group h3{font-size:1.23rem;line-height:1.3;color:#293e30;margin:19px 0 2px}.tfusa-group>p{font-size:.89rem;color:#4a5448;margin:3px 0}.tfusa-group .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));padding:11px 0 18px}.tfusa-group+.tfusa-group{border-top:1px solid #d5dcd1}
+.tfusa-card h4{margin:0}.tfusa-card .tfusa-evidence{margin:0;font-size:.93rem;overflow-wrap:anywhere}.tfusa-card .tfusa-notes{padding:7px 9px;border-inline-start:3px solid #ad7c43;background:#f3ece0;border-radius:7px;margin:0;font-size:.87rem;color:#514432}
+.tfusa-card .tags .tag{white-space:normal}.tfusa-card .tfusa-unit{margin:0;color:#344739;font-weight:600;font-size:.93rem}.tfusa-card .links a{padding-block:4px}.tfusa-card .links a:first-child{font-weight:650}.tfusa-card .insight{margin-top:2px}.tfusa-card .insight p{overflow-wrap:anywhere}.tfusa-card .tfusa-review-label{font-weight:600}
+.tfusa-footer{margin-top:8px;padding:12px 0 26px;border-top:1px solid #d5dcd1;color:#4a5448;font-size:.86rem}.tfusa-footer a{color:#38573e;text-underline-offset:3px}
+@media(max-width:480px){.catalog-tabs button{flex:1 1 50%;min-width:0;padding-inline:5px}.tfusa-intro{padding:13px;margin-block:12px}.tfusa-intro h2{font-size:1.3rem}.tfusa-intro p{font-size:.92rem}.tfusa-intro .tfusa-disclaimer{font-size:.82rem}.tfusa-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tfusa-controls input{grid-column:1/-1}.tfusa-controls select{width:100%;text-overflow:ellipsis;padding-inline:7px;font-size:.88rem}.tfusa-group h3{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -126,6 +138,12 @@ body {
     <p class="subtitle">צימרים וסוויטות עם ג׳קוזי או בריכה. חפשו לפי אזור, פרטיות ותקציב.</p>
   </div>
 </header>
+<div class="wrap"><div class="catalog-tabs" role="tablist" aria-label="קטלוגי צימרים">
+  <button type="button" id="original-tab" role="tab" aria-controls="original-panel" aria-selected="true">קטלוג הצימרים</button>
+  <button type="button" id="tfusa-tab" role="tab" aria-controls="tfusa-panel" aria-selected="false" tabindex="-1">בחירות מ־<bdi>TFUSA</bdi></button>
+</div></div>
+
+<div id="original-panel" role="tabpanel" aria-labelledby="original-tab" tabindex="0">
 
 <section class="controls wrap">
   <div class="search-row">
@@ -200,6 +218,25 @@ body {
     <p class="disclaimer">המידע נאסף מאתרי אירוח ואתרי הצימרים עצמם ומוצג כפי שפורסם שם, עם קישור למקור בכל רשומה. המחירים הם מחירי פתיחה שפורסמו, לא הצעת מחיר לתאריך מסוים. חיפוש הצימר ברשת נפתח רק אם תלחצו על הקישור. נייד מוצג רק אם נמצא באתר המארח או במקור תיירות מקומי מתאים. מחיר ההתחלה עשוי להיות ליחידה אחרת; חימום עשוי להיות עונתי, ותוספות ומסים לא תמיד מפורטים. הקישור למסלול פותח את Google Maps ללא נקודת יציאה שמורה באתר זה.</p>
   </div>
 </footer>
+</div>
+<section id="tfusa-panel" class="wrap" role="tabpanel" aria-labelledby="tfusa-tab" tabindex="0" hidden>
+  <div class="tfusa-intro">
+    <h2>צימרים לזוג מתוך <bdi>TFUSA</bdi></h2>
+    <p>נבדקו בריכה פרטית ומחוממת, ג׳קוזי פרטי ומחיר פתיחה של עד 1,000 ₪ ללילה. כשפרט תלוי ביחידה, בעונה או בתוספת, הוא מסומן בכרטיס.</p>
+    <p class="tfusa-disclaimer">המידע מ<a href="https://tfusa.co.il/zimmers/" target="_blank" rel="noopener noreferrer">קטלוג TFUSA</a>. המחירים אינם הצעה לתאריך מסוים. לא נבדקה זמינות.</p>
+  </div>
+  <div class="tfusa-controls" role="group" aria-label="סינון בחירות מ־TFUSA">
+    <input id="tfusa-q" type="search" placeholder="חיפוש לפי שם, יחידה או יישוב…" aria-label="חיפוש לפי שם, יחידה או יישוב" autocomplete="off">
+    <select id="tfusa-fit" aria-label="רמת התאמה"><option value="">כל רמות ההתאמה</option></select>
+    <select id="tfusa-location" aria-label="יישוב"><option value="">כל היישובים</option></select>
+  </div>
+  <label class="hidden-toggle"><input type="checkbox" id="tfusa-reveal"> הציגו גם צימרים שהוסתרו בדפדפן הזה</label>
+  <div class="favorite-tools"><label><input type="checkbox" id="tfusa-favorites"> רק מועדפים</label><small>המועדפים נשמרים רק בדפדפן הזה.</small></div>
+  <p id="tfusa-count" class="count tfusa-count" aria-live="polite" tabindex="-1"></p>
+  <div id="tfusa-results"></div>
+  <div class="tfusa-footer">תחבורה ציבורית: קישורי המסלול מתחילים במסוף מודיעין עילית. הדוגמאות מהקטלוג נבדקו ל־17 ול־20 בדצמבר 2026 בשעות היום לפי <a href="https://www.gov.il/he/pages/gtfs_general_transit_feed_specifications" target="_blank" rel="noopener noreferrer">לוחות משרד התחבורה</a>; הליכה לפי <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. לא נבדקו נסיעות חזור או נגישות לכיסא גלגלים.</div>
+</section>
+
 
 <template id="cardTpl">
   <article class="card">
@@ -464,6 +501,182 @@ async function load(){
   } catch(_){$('route-status').textContent='אין כרגע אומדן באתר. קישורי מפות פועלים בנפרד.';}
 }
 load().catch(()=>{$('count').textContent='הקטלוג לא נטען. נסו לרענן את הדף.';});
+
+</script>
+<script id="tfusa-data" type="application/json">H4sIAAAAAAAC/+1dW3PjRnb+KyjlwXaVQKIb6AYgPcWbih8S58XrrUpcfoAkWEKJlwkvcjRb+5JfQEnkaGhxNBItjyi+JlV5z5/Ae35JTncDYDcIgAB1MWe169oRQYCNRp/z9bkf/PDnreBga2frhCDD3Nre6gV+Bw67bzw4aHlNHw7CQXgRTsIhO93+ucW+mYaz8AKOO/5h0Obf3ITn4Rl80+804PCo13vT3anXez/1u15tv10LGvVuu987qnsd76DuHfgNT9+DL4J/7/s6/w5++6YT7MMNbWRsb/knwYHf2uf3H4eX8P+LcKiF78IR3GgczjWY1WU439XCM5jLOLxiZ6/Dezg/Yx9HcHDJ/70O59taeAvXj2CW/NR5+F/8ynfhmP1+AF/8qoVDuOguHLAPZ/C8U7gjnH4IJ+ybZA41tgzeYXdr54ct+d538PE9mxmcV+eUTEODUe/YmEM4GsFgU76o6elEs4gG3PqRLfNJ4P8MS/FNu33Y8Hc0q+awkefwo180on1p2uyH4+jxR+H8K+1//0f7ut0+DlqHOxoyFlfD5y9p+mq2+AHQ8c9bDa+3tWOiGqauRe3trUbrEI5JDRuu4Tp/geuO2r129/t1yfx3h16j4XdOY3L/s7fns6H4Oo3DGVucO5gqW+9hsvps8pfhh122ggONk5Kvp/QjiUnE9QM4vI7o1fFa3aDHng8WhPH7z17jGE74/+E13zR8RktsYKojrCMbvjecHcOAvwjBWmxt/7DlOPBnixAC/2JGErjTCAg8ZpOtAyHH4Xt2vYUJYqfZ+N/6Pb8DfEKIwZf3u3a/wxl6PXQsUYYBb0GZv2zHUMa2i8gCy02vt3+koHnEVoyx6ADWV3BsDOwBLNmYM+8HBd7nsPBjRosp/zAKPxZi/W3QbPqdeqvdYQ/VDDpBs97u6Ht+x+8eBT0J7E4a7A+M+Gx695xh5wvMjwTFBRszzoAPD5wlrtjMxC+Giw0Brn7P+XyyhMNr/vPlvYA924VgICDoS4D9DvYkttjZKHcVlGNCC2HuyrsCw7llrgI6rrkWspDpOtTFxLUWgLcs7FJsEMMybdcsAfxVNN8Q5HNOL0Y+Aw/COwzsP2xxKGHMdgPXdjnGbb4BSGz2wGcwrMNdP8EzwETYznADFzAGIRQjY+tHGaEOQkYuQv+l3fC0L+HnI8ajX0novGTMeRPeKtCciQUZAmexH1QA5pF3oLf8Lhw1PFn+WilIRgC7hfFHAheKIM7GWwIRDdZkloG1O75EEdjhycJZTcLMA1BxIiA/hMvu4OOn+DAPcGf8YBb++ijYJqOURGsCPycNP4xKwM+0TSLJWWpSgtyqcFMo+XkADQCGHPbX3iF4ATSOC5cyoFEhaK9h7a7Cd3WZ+4llWq4KKZsySZ0Dqa+D456nfe0dNoIGQEsSFZFgk1H2wB99xrfrDAl4zbVfoGt5oHWP2nDg1ffYNPQ9Pg0JcMgwVgjB7UTKca1Xy2TqFB8vqbkcY5sm44gq4Qy8QsLZKYhZqyBm1gwHUZMQy6DURpJG6xBkOxbGLihMVQGXSdHfF3itfqMh44HgfDxEnMVF1z235GLmvwGaw1I+kYRpeb1+BxbLO/YP9H1vL2gVsn0yq2n4W8LqE7j7GedmrpZq3Dg7Cy92U6JgmIuEK7HQD7H5N0wzaKRSylaextf4Y4q7NM7nn/hCcBRePFLYrIsfRuwlWeIQ0yUUORQ7Jl0wum1RCxEXW4RWZfMM+m0UkzuGYRdZOpd8Ebliwih4DyO+e359yts/6r/1ejqs3XHwVjZ2cvb5oaRbRYz1AB8vgXV1i9vu/x3Odh616w/h+kvg3GEtIsGE3xV4W1ADIKDBlWfs2qmg2ZkYni0EM3YnNYVcV/xHM+GJYZrcSJhV7Cl+YcMr6uI1n9gFu34lXgTmBDNEmLvlI7FBnkcaSTqcqQqYMhYUdhHFsgrnOMheV4VLMc9rVeaI5I3st2AuC1hH5sWAcfPzg7nh6W+8fV9GMc22j6QVXWkSpTA74DLuvRb7/hIuBQoq7BtB84LBdsb+YQCfsA/XEk2BT2sMzWPOs+caf3pQYDWz5tYJE4h3wrUZSTMYRv/jP37/3d8/gyzLfbRMddBMuTyQWawQOjWs4pWUMrmYRW4YpmMapoxbmxoWcS1sGpSsi9+YX14pcG0jH7g33E8aAfJS2FMv43ts+QEoB/oRbK6eanu5ZZwdeRw/ygdnFqZl7XLBpPNE0xXEnImPUyGLP/F5zDWOmXvx+JINl8xsV+O+XAa9B407TGbsCs5FfB7s7gsgR3IVTouHGnLSfHxJ/GfqKqPwt1KuULOyoWiU2RhcQL9lI4P5YCRXKDEJtrGNbMsm7pqu0DQLfj6BkNgdahe6Q6+BiFeRxJnX4dbsxjcRmInluktxEWqUiIuURLNKwkVwRJBO2aGIbDIs7VAMbUPh0Z1Je9MdZ5sxO5VcM4U/Z6kwaLJXMTLNq+1Vb9qd4NSDpzvx9S5/uI6sdTipjSoBVrbCP8rBaU3ZKCJgs99Jl0+F61lsQxd8HxyJfWrEzQihmDDuGsTHmmyfJwYFNyEWtjT787AIP42EO2oOSzoQ+kgyryQAK4acxDb8O7jgJuWzUva0aBNKWe2Ry+CZozWm6stCK3YoS92hkL16h4INCFFXsjUI6DA2xlX3pCxW25ANqdXW480oFdOUFIu9/sGhLwP3DsTLObuvpJ48s2HwJuge8l1IHMp+LZpt5itGrRLVXPJxTQWQqpv7kStLNUhqAsn8K0CVhrZB+9X+7z/nmxXfNGk1xJTS9R3DQYQajuEqFjqiNiE2/Leunp8i/+tU9x1kkQJUik3+PJxq3FqfCOF5rpjts8St8xTg7HjNdk8/bDe8Vn3P77QPPd3vvfUbegs+yhi1cAqjedHNSDcvBGR21tHK7ILdzwOWTgnVmcVRbNexTNd1ZJOaOq5jW8SwLKsq0IpJueHSCoR0IS7GCyN4JAAQzfEOvjl/GaN4zw9iJbrNlrp7BIv7xm/4hzJQzLTPmruduEQTouo6TsUR9miStsNgcRbH8FeKMp7Ip+bxSCxb0fWcDLHhbuecIKiJKmXzmaVcXqA/UctABCmWreUajoMRcQC91pqWbQEf/S3nR9oTTFokK1MRoDHH/YfEqcTY7VclSeGM8dWnBPtPlangnfiB3nsLY9VPgcBNvdsPen5Xb7f03pGv7/lAaGV/oEtB3JVaa+S5Vh/ZAhSMdDsOd+1mG7Z/xUGovOReZONqaX9uGV+XTS2LB4ox/E/K+wN12cK24domNsgaeRGl+GezpbcDm0M+Uv8h8FpfdLXv2GNpXyqx23iqzG8xCD/KSUVcm3zClKLDoOfVD2AqXbHACiQLddskrYIrudslZPO2lsO+ipubqfa3LI9+4Qb//e1O4Qcr8ivTVIptJdGLSwCN2gZyQD925exabLmmYVoGNa3KSRlLpN9wXdhCVoHcG3IZds1u+CD02RslI53FKmfMr3PDKZqJoPKwOf7J64Cu0vJap14d/vS6y2lJJslMSxoWpiJlg+gePtxkGIZnPBdjpuAnm4E/E9eNZa0QUbS66wZRUFclXRWDtlo5ET2X4BuWrFeIESlfVcTsZ4oL5fkTVrtHzX5H8Z8gkmUWJgl8Q5HCx6TASOdkvuZrybPxmE9nkrIKU+UZkkdllQtFSlSSwp4TEWuMxq+oNUok/Fx1RgM9RyKtSSlxTYtgV86jBUlGLERN9Ngs2ojNNguarqwMHvneMjBHMSfNGQyfP/IA8r8Juxrfx+TAg22srKUqkGDZCea5GUyjfIF1GbH8h1SGbpSM8IljolyuQeFQ0UCVoWKr7s1VUQeUEl1OmZRAYgNSsIMd23YlIUYtE84ghxLDweuGHlT6v9YMQYryYPlt+/iYVVAxxrl/kQqqJrujjMScFMEk0WfAJfI0M/W3EHhlaqS2FQgm9UwJAEUyw/uXBmACKTsNKUTLuDAJlbPaqemaiK4LIUGwVxq0w1YudP7gdT3t64bX2mcAuod53wq9cwLjpbD0fJG7fZiFvsdnofPv5YQ9o8i5IS18nqjbTgXzVKBJltlKj8Imibo8R0eu66JMuoljYYoJxQ4xZUuMUpeY2HUMbFbX+YrpvOGOQWyZZXTBCbfrX6TWBFRnrwcL2mj3g65fJIJuuYRhrsmRVGB1EaEhnaaZNrTkhLJ0Yf05H3emODbiUODw9wFJuazzRRr5GhE1xzVtpXDXRnRteZQi42sVTHKELB9e13zWL5NE0vROvUjTXhJFtlMq9JUZ7WLz+oJ3pBmLPMgRT8GM/DxJzRX3cGQyfTRIKvlxQfbaUnmk5FVhjDAQPH/PEjNVBsqrHbEfVzuy2j3ytOhe1JSoBh+yip38NB1PQyXc/A4xTDmMRimITPKopJdl1tv0FE1i58GXR8u62h/7AdMrU1B4zw9ewk6LYpE9mEbVhheFDv7dvCzsgRC2i7qQxHiTBldF5DNKxeuIiT9o6RroOddZxkqVSp7xlsrCxOXyT4gjo8OE7R+tKyxlKr5S7weoH1K3Nt/rtlteQ5KWUUyNmWwpMcnxNuNb6N3TyUtWsNrpN99EJ45lTZSSteE15RJynulx5NBSJUFN4wUC3KW/1Com7QeJiF69AYY0qTVUTVeOnHHpUsLzjkyD2K5lEOxQ5Eg4crFrgOYJPOTa65hiy3TbMOe7XKyTwednUV3/gEe3XpDP99odb987laUIzmbzFX3Jsrl9m52Yyk4JZmI9CEufZYNdKz6NWK5wRWw7o9XSSAihRC7JLTEeyf9VPH9LznTTLcP82LJl94OLHNt8DLPHxNskXjcNy5R6grX7vYN2u5PdzeJeOH5frpPFsddoF/WxyN69l7gwqjVL9KEH4WlQi1V2l5STJEireLt+f9dbgbeNprWkUh5uahu22keielJuJulepZZksqqDAkR954GdleTxLbSRucaLyUZqV7CpKGFkWTj3vNPt02Ra+EFLP/W84/ZJvcvms5TNZ5fNr81LmajqrN7VeJ35TNgDI5kvJlEF6C9SOyUBTj4ka4gaXZfc6kXxl9EVyawZhm04ct8vTC3iVIVVDp022iK3MS4SKEOuPd3C2AsP0IVSOTmGK1ht7uQxNc5i/U69k5bvN2B72ut3e15LVAnAZuV19ficFORxU0wfeZUVZUktyEpxfbpts9h+o8fZ1TZSeuR2d16V/01SbV9LVRIjSdSUqYIsT8fPrOoD7eCl1gZc2iBscnETpaBOOV7Y3XkvaNfAVsp/bbhOAeC+DViJjPaH9ttT7RuvA7ytfd8KeiB74ueKlLUYjteckxQpdMU57eMjk2C9ZrtVb/Lp6PswHf2QT0dn3RAkFFpWvugReXFnrM9DCUXvPqOPurbZGtxSvLRMM1dEHBcTwzBtqQjSpAbrwGcbmFRPXy0k1SbZL8hBqNBUTzl9RQCBce79F09crp/yFh41+43guKt3/C6cyCjYJ3YOn8+l5Yq5IWrQc6UaOoqxPuVsMhOm/zj8LV7ppOfFQPDpWHwZd7qYazmesSStdRT/cnX/ShU08S2WvWKqKyxl6Rc+VbFDWR63RM0jtavlj6NS7Xyw4jYwaal6pnLc81r9zlipYTwFISdB/L0wQEQl0PtUlvozuSh6fqfj6a12t6ckqLtkKRd2EreWSQLJU9G3Zjlws5sRPE29PoClkN+JxN+Ilh80/vVVnG80WGS7fyyTgB6dvlJjsTnST5nCWdIZZ66kQPF0w5fNO1/Oji3WVZ1SQGbN+pRUC4esHT1SGOaVwpg4KB/Gf/JaQaPhad90/FNQTkWOwkRU5DM2Gr9AoPZEzEE/hDmUaKD7spgWzQ+GfxWoXl0gmWrISSsWlpilAG4SR82lwuu/BEHhndfahtMuADinRxIi5UUrUX+RGNWM6USMSa0pmzI/o3h6UEirALvpt7wjv3nqsXYRrTZTpHpNj7WPKOjF+WiZLSU8/U2A5+DbUvDt0koF0CWMYmqbCCPJAUuIZRGzsimcz0Ebj3HuU0r8TYbcStO02Dkujl1KOcY/LWYio5A4hmUuwdwugHnkwl8qMBlxu/X+qR29CrViX2Cnfbp4lZlI3FFa5dn5LqazzL4Fo+XX5UmBmyG3TW9YWqKIULAmRcOaJuMrEd/CUpmLb895b0puEYvfDTlvlAX9RNIKZMSLFMubOFqv5D9Gdn3V7MfU80tMGg84z4u+p5TvMn5ig9iISso3MQzbrI7eIn54rf5imzryOzePvI5/sIDvPwWtlt/xe9qfgIzR+8B+FS4i3mXoK0Vej3hHIN6FKO5B9BRi+ziaRPJBZ0wlhydJiV6XUZZKOiU5400sUZxnIRxFq9kkx2q4yLJSNofIGfdop7IilScZD/N8acqkWvdYt2r9NmAZE8QaMbsYm0QWyBQ5DiWEEjhRvR9JDo9s1otikF0AtX/rH2r/2m4FTYDZJ5H1Po7s3g8yzCaRoEw347sV2fsy+EriqxGcwG3rb/uH+imbgBx9KYOsZW04KdwRvQU/Jn31uPysZSRFphA3V4TZ7hq5yb8jiNLF3S6t6FemJaq7HUoN2LsdQl055d9yiUEthB3HrIyhJT7YrDRMGxehJ4DnOOSJ/XHa8Xk6n58lhkyerIHlsXfk8a/4fYsilrmYSbOV1Ah98eqVYmn1kCOvNggW0ntSUvloVpmaFkoQUhh8jTfBpmi1YVJBbtOa5uvI/RD1+h/z7Cf1bcm3vO84i/4Nn4y3u95P3f5PHuuk1zjx9KDhKTF5kiMVUkZeBo/X8vrtbLMrfxG5w2J3H4tct1tOh1mcPPNRvLOVcct7TX3bkGjjf81lZnR4LhpUKrHH3ewe/6nCNdV8YneYiuebJy8nU6reJJw89+uJrJqqpa1GkVkzwCywbQdZhvJ6ZdN1QVKwF/NVbkGeySIbBSzXQVh+ycZxS9hWGbnMF9GbNWDclKZ1/YR9TRtB02slObEH7Q7robdAlUgcVP0Q0nu1clp0yEko27EjfSLeqJdCnrq6DwsXw+J1GUMt7e8YsSuH+e/xkJwPg+TNlC9YhvmI6H9aT7OQ+7R+R8AdcQywdKhrYbl5AUImRYRa2MTVK2Yy2UhCnoqHH/8fOn8wd16DAAA=</script>
+<script>
+(async () => {
+'use strict';
+const $ = id => document.getElementById(id);
+const documentTitle = document.title;
+const ids = ['original', 'tfusa'];
+function choose(which, {focus = false, write = false} = {}) {
+  for (const id of ids) {
+    const active = id === which;
+    $(id + '-tab').setAttribute('aria-selected', String(active));
+    $(id + '-tab').tabIndex = active ? 0 : -1;
+    $(id + '-panel').hidden = !active;
+  }
+  document.title = which === 'tfusa' ? 'בחירות מ־TFUSA | צימרים לזוג' : documentTitle;
+  if (write) {
+    const target = new URL(location.href);
+    target.hash = which === 'tfusa' ? 'tfusa' : '';
+    if (target.href !== location.href) history.pushState(null, '', target);
+  }
+  if (focus) $(which + '-tab').focus();
+}
+for (const id of ids) {
+  $(id + '-tab').addEventListener('click', () => choose(id, {write: true}));
+  $(id + '-tab').addEventListener('keydown', event => {
+    const key = event.key;
+    const target = key === 'Home' ? 'original' : key === 'End' ? 'tfusa' : ['ArrowLeft','ArrowRight'].includes(key) ? ids[1-ids.indexOf(id)] : null;
+    if (target) { event.preventDefault(); choose(target, {focus:true, write:true}); }
+  });
+}
+const syncLocation = () => choose(location.hash === '#tfusa' ? 'tfusa' : 'original');
+addEventListener('popstate', syncLocation); addEventListener('hashchange', syncLocation); syncLocation();
+
+const db = await decode('tfusa-data');
+const groups = {
+  match: {title:'התאמה גבוהה', intro:'לפי פירוט היחידה יש בריכה פרטית מחוממת וג׳קוזי בפנים. מחיר הפתיחה של המתחם עד 1,000 ₪, לא בהכרח של היחידה המתאימה.'},
+  spa: {title:'ג׳קוזי באגף ספא פרטי', intro:'הבריכה והג׳קוזי לשימוש בלעדי באגף הספא, לא בחדר השינה.'},
+  unit: {title:'לבדוק את הג׳קוזי או את הפרטיות', intro:'ההתאמה תלויה בסוג הג׳קוזי, ביחידה או בתנאי הפרטיות שמפורטים בכרטיס.'},
+  budget: {title:'מעל מחיר היעד', intro:'לפי המקור המתקנים מתאימים ביחידות המפורטות; מחיר הפתיחה גבוה מ־1,000 ₪ ועד 1,500 ₪.'},
+  heat: {title:'חימום הבריכה לא אומת', intro:'יש אפשרות לבריכה פרטית; החימום וסוג הג׳קוזי לפי פירוט הכרטיס.'},
+  outdoor: {title:'ג׳קוזי בחוץ', intro:'הג׳קוזי הפרטי מחוץ ליחידה. חימום הבריכה לא צוין.'},
+  seasonal: {title:'בריכה עונתית', intro:'לא התאמה בטוחה לחורף. בדקו את מועדי הפעילות והמתקנים ביחידה הספציפית.'},
+  buyout: {title:'אפשרות בהזמנת כמה יחידות', intro:'הבריכה אינה בלעדית בהזמנת יחידה רגילה או שהמתקנים נמצאים ביחידות שונות. המחיר בכרטיס אינו המחיר לכל היחידות יחד.'},
+  shared: {title:'שתי יחידות במתחם או פרטיות שלא אומתה', intro:'אפשרויות נפרדות בלבד. מתחם קטן או שימוש משותף לא מבטיחים בריכה פרטית.'},
+  unknown: {title:'מחיר לא פורסם', intro:'יש לברר מחיר וגם לוודא אילו מתקנים מגיעים עם אותה יחידה.'}
+};
+const sources = new Set(['tfusa.co.il', 'www.tfusa.co.il']);
+function safeHttps(value, localOnly = false) {
+  if (!value) return null;
+  try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && (!localOnly || sources.has(u.hostname)) ? u.href : null; } catch (_) {return null;}
+}
+function node(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+function anchor(label, url, localOnly = false) {
+  const href = safeHttps(url, localOnly);
+  if (!href) return null;
+  const a = node('a', null, label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+}
+function appendIf(target, ...items) { for (const item of items) if (item) target.append(item); }
+const q = $('tfusa-q'), fit = $('tfusa-fit'), locationFilter = $('tfusa-location');
+const cards = db.filter(o => Object.hasOwn(groups,o.tier) && o.name && o.town && safeHttps(o.url, true));
+const keyText = v => String(v || '').normalize('NFKD').replace(/[\u0591-\u05c7]/g, '').replace(/['׳״"]/g, '').toLocaleLowerCase('he');
+for (const [key,g] of Object.entries(groups)) if (cards.some(o => o.tier === key)) fit.add(new Option(g.title, key));
+for (const town of [...new Set(cards.map(o=>o.town))].sort((a,b)=>a.localeCompare(b,'he'))) locationFilter.add(new Option(town,town));
+const publicTerminal = 'מסוף מודיעין עילית, מודיעין עילית';
+const hiddenKey = 'cabin-tfusa-hidden-v1';
+const rowKey = o => o.url + (o.unit ? '#unit='+o.unit : '');
+const favoriteKey = 'cabin-tfusa-favorites-v1';
+let hidden = new Set(), favorites = new Set();
+try { hidden = new Set(JSON.parse(localStorage.getItem(hiddenKey) || '[]')); } catch (_) {}
+try { favorites = new Set(JSON.parse(localStorage.getItem(favoriteKey) || '[]')); } catch (_) {}
+const reveal = $('tfusa-reveal'), favoriteFilter = $('tfusa-favorites');
+const moneyFormat = new Intl.NumberFormat('he-IL');
+function renderTransit(body, o) {
+  const t = o.transit;
+  const box = node('details','transit');
+  let summary = 'תחבורה ציבורית: לא נבדק מסלול לצימר';
+  let note = 'בקישור אפשר לבדוק מסלול ממסוף מודיעין עילית לפי התאריך והשעה הרצויים.';
+  const target = t?.kind === 'walk' ? `${t.lat},${t.lon}` : o.pin ? `${o.pin.lat},${o.pin.lng}` : `${o.name}, ${o.town}`;
+  if (t?.kind === 'walk') { summary = 'תחבורה ציבורית: דוגמת נסיעה והליכה עד הצימר'; }
+  else if (t?.kind === 'town') { summary = 'תחבורה ציבורית: דוגמת נסיעה לתחנה באזור'; }
+  else if (t?.kind === 'no-example') { summary = 'תחבורה ציבורית: לא נמצאה דוגמה עד תחנה באזור'; note = 'לא נמצא מסלול לתחנה באזור במסגרת הימים, השעות וההחלפות שנבדקו. אין בכך כדי לקבוע שאין שירות.'; }
+  box.append(node('summary',null,summary));
+  if (t && (t.kind === 'walk' || t.kind === 'town')) {
+    const [date,dep,arr,lines,stop] = t.example;
+    const dateText = date.split('-').reverse().join('.');
+    const bdi = str => { const el = node('bdi',null,str); el.dir='ltr'; return el; };
+    const lineNote = node('p','example');
+    lineNote.append('דוגמה מ־', bdi(dateText), ': יציאה ', bdi(dep), ' ממסוף מודיעין עילית, הגעה לתחנת '+stop+' ב־', bdi(arr), '. סדר הקווים: ');
+    lines.forEach((line,i)=>{if(i)lineNote.append(' ← ');lineNote.append(bdi(line));});
+    lineNote.append(t.kind === 'walk' ? `. משם כ־${t.walkMeters} מטר הליכה לפי המפה והסיכה שפורסמה. כדאי לוודא איפה הכניסה.` : '. הדרך מהתחנה לצימר לא אומתה.');
+    box.append(lineNote);
+    const proof = anchor('מקור מיקום הצימר', t.pinSource);
+    if (proof && t.kind==='walk') { const p=node('p','walk-source'); p.append(proof); box.append(p); }
+  } else box.append(node('p','example',note));
+  if (t?.kind !== 'walk' && o.pin) box.append(node('p','example','מפות ייפתח לפי הסיכה במודעה. מיקום הכניסה לא אומת.'));
+  const params = new URLSearchParams({api:'1', travelmode:'transit',origin:publicTerminal,destination:target});
+  const p = node('p'); p.append(anchor('בדיקת מסלול בתחבורה ציבורית במפות', 'https://www.google.com/maps/dir/?'+params)); box.append(p);
+  body.append(box);
+}
+function renderCard(o) {
+  const article = node('article','card tfusa-card');
+  const body = node('div','card-body'); article.append(body);
+  const title = node('h4','name', o.name); title.dir = 'auto';
+  // Keep title right-aligned also for names written in Latin letters.
+  title.style.textAlign = 'right';
+  body.append(title, node('p','place',[o.town,o.region].filter(Boolean).join(' · ')));
+  if(o.unit) body.append(node('p','tfusa-unit','יחידה: '+o.unit));
+  const tags = node('div','tags');
+  tags.append(node('span', 'tag '+(o.tier==='match'?'fit-strong':'fit-check'), groups[o.tier].title));
+  for (const tag of o.tags || []) tags.append(node('span','tag',tag));
+  body.append(tags);
+  const price = node('p','price',Number.isFinite(o.price) ? `החל מ־${moneyFormat.format(o.price)} ₪ ללילה` : 'מחיר פתיחה לא אומת');
+  if (o.priceLabel) price.append(node('small',null,o.priceLabel));
+  body.append(price);
+  if (o.evidence) body.append(node('p','tfusa-evidence',o.evidence));
+  if (o.caveat) body.append(node('p','tfusa-notes',o.caveat));
+  if (o.review) {
+    const details = node('details','insight');
+    details.append(node('summary',null,'ביקורות לפי המקור'),node('p',null,o.review));
+    body.append(details);
+  }
+  renderTransit(body,o);
+  const actions=node('div','card-actions'), key=rowKey(o);
+  const pressed = favorites.has(key);
+  const save=node('button','save-card',pressed?'★ במועדפים':'☆ שמירה למועדפים');
+  save.type='button'; save.setAttribute('aria-label',save.textContent+': '+o.name); save.setAttribute('aria-pressed',String(pressed));
+  save.addEventListener('click',()=>{
+    const active = !favorites.has(key);
+    if(active) favorites.add(key); else favorites.delete(key);
+    try { localStorage.setItem(favoriteKey,JSON.stringify([...favorites])); } catch (_) {}
+    if (favoriteFilter.checked && !active) { render(); $('tfusa-count').focus(); }
+    else { save.textContent=active?'★ במועדפים':'☆ שמירה למועדפים'; save.setAttribute('aria-label',save.textContent+': '+o.name); save.setAttribute('aria-pressed',String(active)); }
+  });
+  const hide=node('button','hide-card',hidden.has(key)?'החזרה לתוצאות':'הסתרת צימר');
+  hide.type='button'; hide.setAttribute('aria-label',hide.textContent+': '+o.name);
+  if(hidden.has(key)) article.classList.add('concealed');
+  hide.addEventListener('click',()=>{
+    if(hidden.has(key)) hidden.delete(key); else hidden.add(key);
+    try { localStorage.setItem(hiddenKey, JSON.stringify([...hidden])); } catch (_) {}
+    render(); $('tfusa-count').focus();
+  });
+  actions.append(save,hide); body.append(actions);
+  const links = node('div','links');
+  appendIf(links,anchor('עמוד הצימר ב־TFUSA',o.url,true),anchor('תמונות במקור',o.photosUrl),anchor('חיפוש הצימר ברשת','https://www.google.com/search?q='+encodeURIComponent(`${o.name} ${o.town} צימר טלפון אתר רשמי`)));
+  if (o.directPhone && o.directPhoneSource && /^0\d{8,9}$/.test(o.directPhone.replaceAll('-',''))) {
+    const phone=node('a','phone','טלפון: '+o.directPhone);
+    phone.href='tel:'+o.directPhone.replaceAll('-',''); links.append(phone); appendIf(links,anchor('מקור למספר הישיר',o.directPhoneSource));
+  } else { links.append(node('span','place','נייד ישיר: לא אומת')); }
+  body.append(links);
+  return article;
+}
+function render() {
+  const search = keyText(q.value.trim());
+  const listings = cards.filter(o => (reveal.checked || !hidden.has(rowKey(o))) && (!favoriteFilter.checked || favorites.has(rowKey(o))) && (!fit.value || fit.value===o.tier) && (!locationFilter.value || locationFilter.value===o.town) && (!search || [o.name,o.town,o.unit].some(v=>keyText(v).includes(search))));
+  $('tfusa-count').textContent = `${listings.length} מתוך ${cards.length} אפשרויות`;
+  const fragment=document.createDocumentFragment();
+  for (const [key,g] of Object.entries(groups)) {
+    const rows=listings.filter(o => o.tier===key);
+    if (!rows.length) continue;
+    const group = node('section','tfusa-group');
+    const grid = node('div','cards');
+    for (const o of rows) grid.append(renderCard(o));
+    group.append(node('h3',null,g.title),node('p',null,g.intro),grid); fragment.append(group);
+  }
+  if(!listings.length) fragment.append(node('p','empty','אין אפשרויות שמתאימות לסינון הזה.'));
+  $('tfusa-results').replaceChildren(fragment);
+}
+q.addEventListener('input',render); fit.addEventListener('change',render); locationFilter.addEventListener('change',render); reveal.addEventListener('change',render); favoriteFilter.addEventListener('change',render); render();
+})();
 
 </script>
 </body>
