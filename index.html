@@ -103,6 +103,15 @@ body {
 .method{margin-top:10px;font-size:.86rem;color:#485044}.method summary,.insight summary{cursor:pointer;font-weight:650;color:#38573e}.hidden-toggle{font-size:.87rem;display:block;margin-top:8px}.hidden-toggle input{accent-color:#527658}.insight p{font-size:.87rem;margin:4px 0;color:#485044}.hide-card{align-self:start;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 8px;color:#514432}.concealed{border-color:#afa592}.tag.fit-strong{background:#e4efde;color:#214029;font-weight:bold}.tag.fit-lead,.tag.fit-unknown{background:#eeece7;color:#494641}.tag.fit-check,.tag.fit-partial{background:#f1ebdc;color:#584027}
 
 .compound{font-size:.89rem;background:#edf0e8;border-inline-start:3px solid #829178;border-radius:7px;padding:7px 9px;margin:0;color:#273527;overflow-wrap:anywhere}.compound a{color:inherit;text-decoration:underline;font-size:.82rem}.compound small{display:block;color:#4a5448;font-size:.82rem}.card-actions{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.save-card{font:inherit;font-size:.88rem;line-height:1.3;padding:7px 10px;border:1px solid #827056;border-radius:7px;background:#fff;color:#362b1d;cursor:pointer}.save-card[aria-pressed="true"]{background:#f0e4d4;border-color:#8a5a2b}.favorite-tools{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin:12px 0 0}.favorite-tools label{font-weight:600}.favorite-tools small{color:#5c564c}.favorite-notice:empty{display:none}.favorite-notice{margin:4px 0;font-size:.85rem;color:#5c564c}
+.area-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.area-nav strong{font-size:.9rem;color:#38573e;margin-inline-end:3px}
+.area-nav button{font:inherit;font-size:.94rem;font-weight:600;line-height:1.1;min-height:44px;min-width:62px;padding:8px 15px;color:#344739;background:#fff;border:1px solid #c8d1c2;border-radius:10px;cursor:pointer}
+.area-nav button:hover{background:#edf0e9}.area-nav button[aria-pressed="true"]{background:#38573e;color:#fff;border-color:#38573e}
+.area-group+.area-group{border-top:1px solid #d5dcd1;padding-top:16px}
+.area-group .cards{padding-top:10px;padding-bottom:24px}
+.area-heading{display:flex;align-items:baseline;gap:10px;font-size:1.4rem;color:#293e30;margin:14px 0 0}
+.area-heading span{font-size:.86rem;color:#4c5a4f;font-weight:400}
+@media(max-width:450px){.area-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.area-nav strong{grid-column:1/-1}.area-nav button{min-width:0;padding:8px 4px}}
 </style>
 </head>
 <body>
@@ -118,10 +127,17 @@ body {
     <input type="search" id="q" placeholder="חיפוש לפי שם או יישוב…" aria-label="חיפוש">
     <button id="reset" type="button">ניקוי סינון</button>
   </div>
+  <div class="area-nav" role="group" aria-label="סינון לפי אזור בארץ">
+    <strong aria-hidden="true">אזור בארץ</strong>
+    <button type="button" data-area="" aria-pressed="true">הכול</button>
+    <button type="button" data-area="north" aria-pressed="false">צפון</button>
+    <button type="button" data-area="center" aria-pressed="false">מרכז</button>
+    <button type="button" data-area="south" aria-pressed="false">דרום</button>
+  </div>
   <div class="route-tools"><label for="origin">זמן נסיעה לפי יישוב</label><input id="origin" list="towns" autocomplete="off" placeholder="בחרו יישוב" maxlength="80"><datalist id="towns"></datalist><button type="button" id="choose-origin">הציגו אומדן</button><button type="button" id="clear-origin" hidden>נקו יישוב</button><p id="route-status" aria-live="polite">הזינו יישוב בלבד. האומדן בין מרכזי יישובים, ללא עומסים או חסימות.</p></div>
   <div class="filters" id="filters">
-    <select id="region" aria-label="אזור">
-      <option value="">כל האזורים</option>
+    <select id="region" aria-label="אזור משנה">
+      <option value="">כל אזורי המשנה</option>
     </select>
     <select id="feature" aria-label="מתקן">
       <option value="">ג׳קוזי או בריכה</option>
@@ -148,6 +164,7 @@ body {
     <select id="confidence" aria-label="מצב אימות"><option value="confirmed">מתקנים אומתו</option><option value="all">כולל מתקנים לא מאומתים</option><option value="lead">רק מודעות לא מאומתות</option></select>
     <select id="fit" aria-label="רמת התאמה"><option value="">כל רמות ההתאמה</option><option value="strong">התאמה גבוהה</option><option value="check">מתאים לבדיקה</option><option value="partial">התאמה חלקית</option><option value="unknown">מחיר לא ידוע</option><option value="lead">לא אומת</option></select>
     <select id="sort" aria-label="מיון">
+      <option value="area">מיון: אזור בארץ</option>
       <option value="name">מיון: שם</option>
       <option value="drive" disabled>זמן נסיעה משוער</option>
       <option value="priceAsc">מחיר: מהזול</option>
@@ -163,7 +180,7 @@ body {
 </section>
 
 <main class="wrap">
-  <div id="cards" class="cards"></div>
+  <div id="cards"></div>
   <p id="empty" class="empty" hidden>לא נמצאו צימרים שמתאימים לסינון.</p>
 </main>
 
@@ -206,6 +223,30 @@ const privacy = {private:'פרטי / ביחידה',shared:'משותף במתחם
 const heat = {heated:'מחוממת לפי המקור',unheated:'לא מחוממת',unknown:'חימום לא צוין',mixed:'בריכות מחוממת ולא מחוממת'};
 const fitLabels={strong:'התאמה גבוהה',check:'מתאים לבדיקה',partial:'התאמה חלקית',unknown:'מחיר לא ידוע',lead:'לא אומת'};
 const compoundLabels={exclusive:'המתחם כולו לרשותכם',multi:'יחידה במתחם עם יחידות נוספות',shared:'שטחים או מתקנים משותפים במתחם',unknown:'לא אומת'};
+const areaLabels={north:'צפון',center:'מרכז',south:'דרום',unknown:'אזור לא מסווג'};
+const areaOrder=Object.keys(areaLabels);
+// Broad browsing groups, not administrative boundaries. Preserve the listing's detailed label.
+const areaByRegion=new Map(Object.entries({
+  'רמת הגולן':'north','כנרת וגליל תחתון':'north','גליל עליון':'north','גליל מערבי':'north','כרמל':'north',
+  'ירושלים והסביבה':'center','שפלת יהודה':'center','מישור החוף':'center','בנימין':'center','שפלה':'center','מרכז':'center','גוש עציון':'center','מדבר יהודה':'center',
+  'נגב':'south','ערבה':'south','אילת':'south','ים המלח':'south'
+}));
+const areaByTown=new Map([['ורד יריחו','center'],['עזריקם','south']]);
+const areaFor=o=>areaByTown.get(o.settlement)||areaByRegion.get(o.region)||'unknown';
+let activeArea='';
+const areaButtons=[...document.querySelectorAll('.area-nav button')];
+function selectArea(area){
+  activeArea=area;
+  for(const button of areaButtons) button.setAttribute('aria-pressed',String(button.dataset.area===area));
+  updateSubregions();
+}
+function updateSubregions(){
+  const detailed=$('region'), previous=detailed.value;
+  const available=[...new Set(rows.filter(o=>!activeArea||areaFor(o)===activeArea).map(o=>o.region))];
+  available.sort((a,b)=>a.localeCompare(b,'he'));
+  detailed.replaceChildren(new Option('כל אזורי המשנה',''),...available.map(r=>new Option(r,r)));
+  if(available.includes(previous)) detailed.value=previous;
+}
 const localKey='cabins-hidden-v1', favoritesKey='cabins-favorites-v1';
 function readFavorites(){try{const a=JSON.parse(localStorage.getItem(favoritesKey)||'[]');return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string'):[]);}catch(_){return new Set();}}
 const favorites=readFavorites();
@@ -225,9 +266,9 @@ function render(){
   const fl=$('fit').value, cf=fl==='lead'?'lead':$('confidence').value, show=$('reveal').checked;
   const compoundFilter=$('compound').value, favoritesOnly=$('favorites-only').checked;
   $('favorites-count').textContent=`(${rows.filter(x=>favorites.has(x.id)).length})`;
-  const visible=rows.filter(o => (!favoritesOnly||favorites.has(o.id)) && (!compoundFilter||compoundFilter===o.compound_status) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
+  const visible=rows.filter(o => (!activeArea||areaFor(o)===activeArea) && (!favoritesOnly||favorites.has(o.id)) && (!compoundFilter||compoundFilter===o.compound_status) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
+  const s=$('sort').value;
   visible.sort((a,b)=>{
-    const s=$('sort').value;
     if(s==='drive') return (timeFor(a)??Infinity)-(timeFor(b)??Infinity) || a.name.localeCompare(b.name,'he');
     if(s==='priceAsc'||s==='priceDesc'){
       if(a.price_from===null) return b.price_from===null?0:1;
@@ -241,9 +282,25 @@ function render(){
   $('empty').hidden=visible.length>0;
   $('empty').textContent=favoritesOnly?'לא נמצאו מועדפים בסינון הזה. אפשר לנקות את הסינון או להציג גם צימרים שהוסתרו.':'לא נמצאו צימרים שמתאימים לסינון.';
   const fragment=document.createDocumentFragment();
+  const grouped=s==='area';
+  const targets=new Map();
+  if(grouped){
+    for(const area of areaOrder){
+      const groupCount=visible.filter(o=>areaFor(o)===area).length;
+      if(!groupCount) continue;
+      const section=document.createElement('section'), title=document.createElement('h2'), count=document.createElement('span'), grid=document.createElement('div');
+      section.className='area-group'; title.className='area-heading'; title.id='group-'+area;
+      section.setAttribute('aria-labelledby',title.id);
+      title.textContent=areaLabels[area]; count.textContent=groupCount===1?'מקום אחד':`${groupCount} מקומות`;
+      title.appendChild(count); grid.className='cards'; section.append(title,grid); fragment.appendChild(section);
+      targets.set(area,grid);
+    }
+  }
   for(const o of visible){
     const node=$('cardTpl').content.cloneNode(true), get=s=>node.querySelector(s);
-    get('.name').textContent=o.name;
+    const originalTitle=get('.name');
+    if(grouped){const title=document.createElement('h3');title.className='name';title.textContent=o.name;originalTitle.replaceWith(title);}
+    else originalTitle.textContent=o.name;
     get('.settlement').textContent=o.settlement;
     get('.region').textContent=o.region;
     function tag(t,cls=''){
@@ -299,19 +356,24 @@ function render(){
     if(o.additional_source_url){const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';link(a,o.additional_source_url,'מקור נוסף'); get('.links').appendChild(a);}
     link(get('.route'),'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(`${o.name}, ${o.settlement}`));
     get('.checked').textContent='נבדק: '+o.verified_at.split('-').reverse().join('.');
-    fragment.appendChild(node);
+    (grouped?targets.get(areaFor(o)):fragment).appendChild(node);
   }
+  $('cards').classList.toggle('cards',!grouped);
   $('cards').replaceChildren(fragment);
 }
 async function load(){
   const data=await decode('catalog-data'); rows=data.listings;
   $('coverage').textContent=data.coverage_note;
-  for(const r of [...new Set(rows.map(o=>o.region))].sort((a,b)=>a.localeCompare(b,'he'))) $('region').add(new Option(r,r));
+  updateSubregions();
   for(const id of filters) $(id).addEventListener('input',render);
+  for(const button of areaButtons) button.addEventListener('click',()=>{
+    selectArea(button.dataset.area);
+    render();
+  });
   $('count').tabIndex=-1;
   $('reveal').addEventListener('change',render);
-  $('favorites-only').addEventListener('change',()=>{if($('favorites-only').checked){for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('confidence').value='all';}render();});
-  $('reset').addEventListener('click',()=>{for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('favorites-only').checked=false;render();});
+  $('favorites-only').addEventListener('change',()=>{if($('favorites-only').checked){selectArea('');for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('confidence').value='all';}render();});
+  $('reset').addEventListener('click',()=>{selectArea('');for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('favorites-only').checked=false;render();});
   render();
   try {
     routes=await decode('route-data');
