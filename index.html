@@ -112,7 +112,7 @@ body {
 .area-group .cards{padding-top:10px;padding-bottom:24px}
 .area-heading{display:flex;align-items:baseline;gap:10px;font-size:1.4rem;color:#293e30;margin:14px 0 0}
 .area-heading span{font-size:.86rem;color:#4c5a4f;font-weight:400}
-@media(max-width:450px){.area-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.area-nav strong{grid-column:1/-1}.area-nav button{min-width:0;padding:8px 4px}}
+@media(max-width:450px){.area-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.area-nav strong{grid-column:1/-1}.area-nav button{min-width:0;padding:8px 4px}}
 @media(max-width:450px){.filters #compound{grid-column:1/-1}.compound-matches{grid-column:1/-1}}
 .transit{border-top:1px solid var(--line);padding-top:8px;margin:1px 0 3px;color:#344739;font-size:.87rem}
 .transit summary{cursor:pointer;font-weight:650;overflow-wrap:anywhere}.transit p{margin:5px 0}.transit a,.transit-meta a{color:#38573e;text-decoration:underline;text-underline-offset:3px}
@@ -129,7 +129,6 @@ body {
 .tfusa-card .tags .tag{white-space:normal}.tfusa-card .tfusa-unit{margin:0;color:#344739;font-weight:600;font-size:.93rem}.tfusa-card .links a{padding-block:4px}.tfusa-card .links a:first-child{font-weight:650}.tfusa-card .insight{margin-top:2px}.tfusa-card .insight p{overflow-wrap:anywhere}.tfusa-card .tfusa-review-label{font-weight:600}
 .tfusa-footer{margin-top:8px;padding:12px 0 26px;border-top:1px solid #d5dcd1;color:#4a5448;font-size:.86rem}.tfusa-footer a{color:#38573e;text-underline-offset:3px}
 @media(max-width:480px){.catalog-tabs button{flex:1 1 50%;min-width:0;padding-inline:5px}.tfusa-intro{padding:13px;margin-block:12px}.tfusa-intro h2{font-size:1.3rem}.tfusa-intro p{font-size:.92rem}.tfusa-intro .tfusa-disclaimer{font-size:.82rem}.tfusa-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tfusa-controls input{grid-column:1/-1}.tfusa-controls select{width:100%;text-overflow:ellipsis;padding-inline:7px;font-size:.88rem}.tfusa-group h3{margin-top:12px}}
-.dalton-shortcut { flex:0 0 100%; width:max-content; color:var(--accent); font-size:.93rem; font-weight:600; text-underline-offset:3px; padding:3px 0; }
 .region-counts { margin:4px 0 0; color:var(--muted); font-size:.9rem; font-weight:600; }
 .region-counts[hidden] { display:none; }
 .compound-source:not([hidden]) { display:inline-block; margin-inline-start:.35em; }
@@ -153,14 +152,14 @@ body {
   <div class="search-row">
     <input type="search" id="q" placeholder="חיפוש לפי שם או יישוב…" aria-label="חיפוש">
     <button id="reset" type="button">ניקוי סינון</button>
-    <a class="dalton-shortcut" id="dalton-shortcut" href="#dalton">צימרים בדלתון</a>
   </div>
-  <div class="area-nav" role="group" aria-label="סינון לפי אזור בארץ">
+  <div class="area-nav" role="group" aria-label="סינון לפי אזור או יישוב">
     <strong aria-hidden="true">אזור בארץ</strong>
     <button type="button" data-area="" aria-pressed="true">הכול</button>
     <button type="button" data-area="north" aria-pressed="false">צפון</button>
     <button type="button" data-area="center" aria-pressed="false">מרכז</button>
     <button type="button" data-area="south" aria-pressed="false">דרום</button>
+    <button type="button" data-town="דלתון" aria-pressed="false">רק דלתון</button>
   </div>
   <div class="route-tools"><label for="origin">זמן נסיעה לפי יישוב</label><input id="origin" list="towns" autocomplete="off" placeholder="בחרו יישוב" maxlength="80"><datalist id="towns"></datalist><button type="button" id="choose-origin">הציגו אומדן</button><button type="button" id="clear-origin" hidden>נקו יישוב</button><p id="route-status" aria-live="polite">הזינו יישוב בלבד. האומדן בין מרכזי יישובים, ללא עומסים או חסימות.</p></div>
   <p class="transit-meta"><strong>תחבורה ציבורית:</strong> דוגמאות ממסוף מודיעין עילית. תחנה ביישוב אינה אישור להליכה עד הצימר.</p>
@@ -288,16 +287,26 @@ const areaByRegion=new Map(Object.entries({
 }));
 const areaByTown=new Map([['ורד יריחו','center'],['עזריקם','south']]);
 const areaFor=o=>areaByTown.get(o.settlement)||areaByRegion.get(o.region)||'unknown';
-let activeArea='';
-const areaButtons=[...document.querySelectorAll('.area-nav button')];
+let activeArea='', activeTown='';
+const areaButtons=[...document.querySelectorAll('.area-nav button[data-area]')];
+const daltonButton=document.querySelector('.area-nav button[data-town="דלתון"]');
 function selectArea(area){
   activeArea=area;
+  activeTown='';
   for(const button of areaButtons) button.setAttribute('aria-pressed',String(button.dataset.area===area));
+  daltonButton.setAttribute('aria-pressed','false');
+  updateSubregions();
+}
+function selectTown(town){
+  activeTown=town;
+  activeArea='';
+  for(const button of areaButtons) button.setAttribute('aria-pressed',String(button.dataset.area===''));
+  daltonButton.setAttribute('aria-pressed',String(Boolean(town)));
   updateSubregions();
 }
 function updateSubregions(){
   const detailed=$('region'), previous=detailed.value;
-  const available=[...new Set(rows.filter(o=>!activeArea||areaFor(o)===activeArea).map(o=>o.region))];
+  const available=[...new Set(rows.filter(o=>(!activeTown||o.settlement===activeTown)&&(!activeArea||areaFor(o)===activeArea)).map(o=>o.region))];
   available.sort((a,b)=>a.localeCompare(b,'he'));
   detailed.replaceChildren(new Option('כל אזורי המשנה',''),...available.map(r=>new Option(r,r)));
   if(available.includes(previous)) detailed.value=previous;
@@ -370,9 +379,11 @@ function render(){
   $('compound-help').hidden=compoundFilter!=='exclusiveOrUnknown';
   $('favorites-count').textContent=`(${rows.filter(x=>favorites.has(x.id)).length})`;
   const transitFilter=$('transit-filter').value;
-  let visible=rows.filter(o => (!transitFilter||(transitFilter==='walk'?transitInfo(o).status==='walk':transitInfo(o).status!=='unknown')) && (!activeArea||areaFor(o)===activeArea) && (!favoritesOnly||favorites.has(o.id)) && compoundMatches(o,compoundFilter) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
+  let visible=rows.filter(o => (!transitFilter||(transitFilter==='walk'?transitInfo(o).status==='walk':transitInfo(o).status!=='unknown')) && (!activeTown||o.settlement===activeTown) && (!activeArea||areaFor(o)===activeArea) && (!favoritesOnly||favorites.has(o.id)) && compoundMatches(o,compoundFilter) && (cf==='all'||o.amenity_evidence===cf) && (!fl||o.fit===fl) && (show||!hidden.has(o.id)) && (!q || normalized(`${o.name} ${o.settlement} ${o.region}`).includes(q)) && (!r||r===o.region) && (!f||(f==='both' ? (o.jacuzzi||cf!=='confirmed'&&o.jacuzzi_unverified)&&(o.pool||cf!=='confirmed'&&o.pool_unverified) : f==='poolOnly' ? o.pool&&!o.jacuzzi&&!o.jacuzzi_unverified : o[f]||cf!=='confirmed'&&o[f+'_unverified'])) && (!h || h===o.pool_heated || (o.pool_heated==='mixed'&&['heated','unheated'].includes(h))) && (!p||(p==='pool'?['private','mixed','reservable'].includes(o.pool):o.jacuzzi==='private')) && (!max || (o.price_from!=null && o.price_from<=max)));
   const s=$('sort').value;
-  visible.sort((a,b)=>{
+  const daltonPriority=['strong','check','unknown','partial','lead'];
+  if(activeTown==='דלתון' && s==='mixed') visible.sort((a,b)=>daltonPriority.indexOf(a.fit)-daltonPriority.indexOf(b.fit)||a.name.localeCompare(b.name,'he'));
+  else visible.sort((a,b)=>{
     if(s==='drive') return (timeFor(a)??Infinity)-(timeFor(b)??Infinity) || a.name.localeCompare(b.name,'he');
     if(s==='priceAsc'||s==='priceDesc'){
       if(a.price_from===null) return b.price_from===null?0:1;
@@ -385,9 +396,8 @@ function render(){
   const summary=$('region-counts');
   summary.hidden=visible.length===0;
   summary.textContent=areaCounts.filter(([,n])=>n).map(([area,n])=>`${areaLabels[area]}: ${n}`).join(' · ');
-  if(s==='mixed' && !activeArea){
+  if(s==='mixed' && !activeArea && !activeTown){
     const buckets=areaOrder.map(area=>visible.filter(o=>areaFor(o)===area));
-    if(location.hash==='#dalton'){const priority=['strong','check','unknown','partial','lead'];for(const bucket of buckets) bucket.sort((a,b)=>priority.indexOf(a.fit)-priority.indexOf(b.fit));}
     visible=[];
     for(let i=0;i<Math.max(...buckets.map(a=>a.length));i++) for(const bucket of buckets) if(bucket[i]) visible.push(bucket[i]);
   }
@@ -491,24 +501,31 @@ async function load(){
   const stopDalton=()=>{if(location.hash==='#dalton'){const u=new URL(location.href);u.hash='';history.replaceState(null,'',u);}};
   const daltonView=()=>{
     if(location.hash!=='#dalton')return;
-    selectArea('');
+    selectTown('דלתון');
     for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}
-    $('favorites-only').checked=false;$('confidence').value='all';$('q').value='דלתון';
+    $('favorites-only').checked=false;$('confidence').value='all';
     render();
   };
   window.addEventListener('hashchange',daltonView);
-  $('dalton-shortcut').addEventListener('click',e=>{if(location.hash==='#dalton'){e.preventDefault();daltonView();}});
+  daltonButton.addEventListener('click',()=>{
+    if(activeTown==='דלתון'){
+      stopDalton();selectTown('');render();return;
+    }
+    const u=new URL(location.href);u.hash='dalton';history.replaceState(null,'',u);
+    daltonView();
+  });
   $('q').addEventListener('input',stopDalton);
   updateSubregions();
   for(const id of filters) $(id).addEventListener('input',render);
   for(const button of areaButtons) button.addEventListener('click',()=>{
-    if(!button.dataset.area){$('region').value='';if($('sort').value==='area')$('sort').value='mixed';if(location.hash==='#dalton'){stopDalton();$('q').value='';$('confidence').value='confirmed';}}
+    stopDalton();
+    if(!button.dataset.area){$('region').value='';if($('sort').value==='area')$('sort').value='mixed';}
     selectArea(button.dataset.area);
     render();
   });
   $('count').tabIndex=-1;
   $('reveal').addEventListener('change',render);
-  $('favorites-only').addEventListener('change',()=>{if($('favorites-only').checked){selectArea('');for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('confidence').value='all';}render();});
+  $('favorites-only').addEventListener('change',()=>{if($('favorites-only').checked){stopDalton();selectArea('');for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('confidence').value='all';}render();});
   $('reset').addEventListener('click',()=>{stopDalton();selectArea('');for(const id of filters){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}$('favorites-only').checked=false;render();});
   if(location.hash==='#dalton')daltonView();else render();
   try {
