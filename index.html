@@ -300,7 +300,7 @@ function selectArea(area){
 function selectTown(town){
   activeTown=town;
   activeArea='';
-  for(const button of areaButtons) button.setAttribute('aria-pressed',String(button.dataset.area===''));
+  for(const button of areaButtons) button.setAttribute('aria-pressed',String(!town&&button.dataset.area===''));
   daltonButton.setAttribute('aria-pressed',String(Boolean(town)));
   updateSubregions();
 }
